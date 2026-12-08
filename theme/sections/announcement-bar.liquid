@@ -1,0 +1,42 @@
+{% if section.settings.text != blank %}
+  <div class="announcement-bar full-width">
+    <p class="announcement-bar__text">{{ section.settings.text }}</p>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .announcement-bar {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    background-color: var(--color-text);
+    color: var(--color-surface);
+  }
+
+  .announcement-bar__text {
+    grid-column: 2;
+    padding-block: var(--space-2);
+    font-size: var(--font-size-sm);
+    text-align: center;
+  }
+
+  .announcement-bar__text a {
+    color: inherit;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.announcement_bar",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "Nodhem är ett studentprojekt. Inga riktiga köp görs."
+    }
+  ]
+}
+{% endschema %}

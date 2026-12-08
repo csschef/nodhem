@@ -1,4 +1,19 @@
 {
+  "accessibility": {
+    "skip_to_content": "Hoppa till innehållet"
+  },
+  "header": {
+    "menu": "Meny",
+    "close_menu": "Stäng menyn",
+    "search": "Sök",
+    "search_placeholder": "Sök produkt, märke eller modell",
+    "account": "Mitt konto",
+    "cart": "Varukorg",
+    "cart_count": {
+      "one": "{{ count }} vara",
+      "other": "{{ count }} varor"
+    }
+  },
   "404": {
     "title": "404",
     "not_found": "Sidan hittades inte.",

@@ -1,6 +1,7 @@
 {
   "general": {
     "404": "Sidan hittades inte",
+    "announcement_bar": "Meddelanderad",
     "article": "Artikel",
     "block": "Block",
     "blog": "Blogg",
@@ -43,6 +44,8 @@
     "grid_gap": "Avstånd i rutnätet",
     "grid_item_width": "Bredd på rutorna",
     "layout_direction": "Riktning",
+    "logo": "Logotyp",
+    "logo_width": "Logotypens bredd",
     "menu": "Meny",
     "padding": "Inre avstånd",
     "page_margin": "Sidmarginal",

@@ -81,6 +81,36 @@ body {
   color: var(--color-text);
 }
 
+main {
+  flex-grow: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--layer-drawer);
+  width: auto;
+  height: auto;
+  padding: var(--space-2) var(--space-4);
+  clip-path: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
 /** Section layout utilities */
 
 /**
