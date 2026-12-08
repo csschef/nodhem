@@ -1,47 +1,94 @@
-{% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
+<div class="section section--main collection">
+  {% render 'breadcrumbs', collection: collection %}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
-{% endcomment %}
+  <div class="collection__header">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="collection__description">{{ collection.description }}</div>
+    {% endif %}
+  </div>
 
-<h1>{{ collection.title }}</h1>
+  {% paginate collection.products by section.settings.products_per_page %}
+    <div class="collection__toolbar">
+      <p class="collection__count">{{ 'sections.product_count' | t: count: collection.products_count }}</p>
+      {% render 'sort-menu', collection: collection %}
+    </div>
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
-    {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
+    {% if collection.products.size > 0 %}
+      <ul class="product-grid">
+        {% for product in collection.products %}
+          {% liquid
+            assign card_loading = 'lazy'
+            if forloop.index <= 4
+              assign card_loading = 'eager'
+            endif
           %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
-      </div>
-    {% endfor %}
+          <li>{% render 'product-card', product: product, loading: card_loading %}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="collection__empty">{{ 'collections.empty' | t }}</p>
+    {% endif %}
 
-    {{ paginate | default_pagination }}
+    {% render 'pagination', paginate: paginate %}
   {% endpaginate %}
 </div>
 
 {% stylesheet %}
-  .collection-products {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  .collection__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .collection__description {
+    max-width: var(--text-width);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+  }
+
+  .collection__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .collection__count {
+    color: var(--color-text-muted);
+  }
+
+  .collection__empty {
+    padding-block: var(--space-7);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 749px) {
+    .collection__description {
+      font-size: var(--font-size-md);
+    }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.collection",
-  "settings": []
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "t:labels.products_per_page",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "default": 20
+    }
+  ]
 }
 {% endschema %}

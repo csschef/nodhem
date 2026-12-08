@@ -1,50 +1,480 @@
-{% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
-{% endcomment %}
+  assign category = collection
+  unless category
+    for product_collection in product.collections
+      if product_collection.handle != 'frontpage'
+        assign category = product_collection
+        break
+      endif
+    endfor
+  endunless
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
-  {% endfor %}
+  assign on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign on_sale = true
+    assign saving = current_variant.compare_at_price | minus: current_variant.price | money_without_trailing_zeros
+  endif
+
+  assign tracks_stock = false
+  if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny'
+    assign tracks_stock = true
+  endif
+
+  assign stock_status = 'in_stock'
+  if current_variant.available == false
+    assign stock_status = 'sold_out'
+  elsif tracks_stock and current_variant.inventory_quantity <= section.settings.low_stock_threshold
+    assign stock_status = 'low_stock'
+  endif
+
+  assign quantity_max = nil
+  if tracks_stock and current_variant.available
+    assign quantity_max = current_variant.inventory_quantity
+  endif
+%}
+
+<div class="section section--main product">
+  {% render 'breadcrumbs', collection: category, title: product.title %}
+
+  <div class="product__layout">
+    <div class="product__media">
+      {% if product.media.size > 0 %}
+        <ul class="product__media-list">
+          {% for media in product.media %}
+            {% liquid
+              assign media_alt = media.alt | default: product.title
+              assign media_loading = 'lazy'
+              if forloop.first
+                assign media_loading = 'eager'
+              endif
+            %}
+            <li class="product__media-item">
+              {{
+                media.preview_image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: media_loading,
+                  widths: '400, 600, 800, 1000, 1200',
+                  sizes: '(min-width: 750px) 50vw, 100vw',
+                  alt: media_alt
+              }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="product__media-item">
+          {{ 'product-1' | placeholder_svg_tag: 'product__placeholder' }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="product__info">
+      <h1 class="product__title">{{ product.title }}</h1>
+
+      <div class="product__price">
+        {% if on_sale %}
+          <span class="visually-hidden">{{ 'product.sale_price' | t }}</span>
+          <span class="product__price-current product__price-current--sale">
+            {{- current_variant.price | money_without_trailing_zeros -}}
+          </span>
+          <span class="visually-hidden">{{ 'product.regular_price' | t }}</span>
+          <s class="product__price-compare">{{ current_variant.compare_at_price | money_without_trailing_zeros }}</s>
+          <span class="product__saving">{{ 'product.save' | t: amount: saving }}</span>
+        {% else %}
+          <span class="product__price-current">{{ current_variant.price | money_without_trailing_zeros }}</span>
+        {% endif %}
+      </div>
+
+      <p class="product__stock product__stock--{{ stock_status | replace: '_', '-' }}">
+        {% case stock_status %}
+          {% when 'sold_out' %}
+            {{ 'product.sold_out' | t }}
+          {% when 'low_stock' %}
+            {{ 'product.low_stock' | t: count: current_variant.inventory_quantity }}
+          {% else %}
+            {{ 'product.in_stock' | t }}
+        {% endcase %}
+      </p>
+
+      {% if product.tags.size > 0 %}
+        <div class="product__tags">
+          <span class="product__tags-label">{{ 'product.works_with' | t }}</span>
+          <ul class="product__tag-list">
+            {% for tag in product.tags %}
+              <li class="product__tag">{{ tag }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+          <div class="variant-picker" role="group" aria-labelledby="Option-{{ section.id }}-{{ forloop.index }}">
+            <p class="variant-picker__label" id="Option-{{ section.id }}-{{ forloop.index }}">
+              {{ option.name }}: <span class="variant-picker__selected">{{ option.selected_value }}</span>
+            </p>
+            <ul class="variant-picker__values">
+              {% for value in option.values %}
+                <li>
+                  {% if value.variant %}
+                    <a
+                      class="variant-picker__value{% unless value.available %} variant-picker__value--unavailable{% endunless %}"
+                      href="{{ value.variant.url }}"
+                      {% if value.selected %}
+                        aria-current="true"
+                      {% endif %}
+                    >
+                      {{- value -}}
+                    </a>
+                  {% else %}
+                    <span class="variant-picker__value variant-picker__value--unavailable" aria-disabled="true">
+                      {{- value -}}
+                    </span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      {% endunless %}
+
+      {% form 'product', product, class: 'product__form' %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% if current_variant.available %}
+          {% assign quantity_id = 'Quantity-' | append: section.id %}
+          {% render 'quantity-input', id: quantity_id, name: 'quantity', max: quantity_max %}
+        {% endif %}
+        <button type="submit" class="button product__add" {% unless current_variant.available %}disabled{% endunless %}>
+          {%- if current_variant.available -%}
+            {{ 'product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {% endform %}
+
+      {% if section.blocks.size > 0 %}
+        <ul class="product__perks">
+          {% for block in section.blocks %}
+            <li class="product__perk" {{ block.shopify_attributes }}>
+              {{ 'icon-' | append: block.settings.icon | append: '.svg' | inline_asset_content }}
+              <span>{{ block.settings.text }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if product.description != blank %}
+        <div class="product__description">
+          <h2 class="product__description-heading">{{ 'product.description' | t }}</h2>
+          <div class="product__description-text">{{ product.description }}</div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
 </div>
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
+{% stylesheet %}
+  .product__layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-8);
+  }
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
+  .product__media-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
-          {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
-      {% endfor %}
-    </select>
+  .product__media-item {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
 
-    <input type="text" name="quantity" min="1" value="1">
+  .product__media-item img,
+  .product__placeholder {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-6);
+    object-fit: contain;
+  }
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
-</div>
+  .product__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .product__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .product__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .product__price-current {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .product__price-current--sale {
+    color: var(--color-sale);
+  }
+
+  .product__price-compare {
+    color: var(--color-text-muted);
+  }
+
+  .product__saving {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-sale);
+    color: var(--color-on-sale);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .product__stock {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product__stock::before {
+    content: '';
+    width: var(--status-dot-size);
+    height: var(--status-dot-size);
+    border-radius: var(--radius-pill);
+    background-color: currentcolor;
+  }
+
+  .product__stock--in-stock {
+    color: var(--color-success);
+  }
+
+  .product__stock--low-stock {
+    color: var(--color-sale);
+  }
+
+  .product__stock--sold-out {
+    color: var(--color-text-muted);
+  }
+
+  .product__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+
+  .product__tags-label {
+    color: var(--color-text-muted);
+  }
+
+  .product__tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .product__tag {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .variant-picker__label {
+    margin-bottom: var(--space-2);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .variant-picker__selected {
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-muted);
+  }
+
+  .variant-picker__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .variant-picker__value {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color var(--duration-fast);
+  }
+
+  a.variant-picker__value:hover {
+    border-color: var(--color-accent);
+  }
+
+  .variant-picker__value[aria-current] {
+    border: var(--border-width-strong) solid var(--color-accent);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .variant-picker__value--unavailable {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+  }
+
+  .product__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .product__add {
+    flex-grow: 1;
+    min-height: var(--control-height);
+  }
+
+  .product__perks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    list-style: none;
+    font-size: var(--font-size-sm);
+  }
+
+  .product__perk {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .product__perk svg {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke-width);
+    color: var(--color-accent);
+  }
+
+  .product__description {
+    padding-top: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .product__description-heading {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-lg);
+  }
+
+  .product__description-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .product__description-text ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-inline-start: var(--space-5);
+  }
+
+  @media (max-width: 749px) {
+    .product__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    .product__media-list {
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .product__media-item {
+      scroll-snap-align: start;
+    }
+
+    .product__media-item img,
+    .product__placeholder {
+      padding: var(--space-4);
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.product",
-  "settings": [],
+  "settings": [
+    {
+      "type": "range",
+      "id": "low_stock_threshold",
+      "label": "t:labels.low_stock_threshold",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "t:general.perk",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:labels.icon",
+          "options": [
+            { "value": "price-tag", "label": "t:options.icon.price_tag" },
+            { "value": "truck", "label": "t:options.icon.truck" },
+            { "value": "home", "label": "t:options.icon.home" },
+            { "value": "chat", "label": "t:options.icon.chat" }
+          ],
+          "default": "price-tag"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "t:labels.text"
+        }
+      ]
+    }
+  ],
   "disabled_on": {
     "groups": ["header", "footer"]
   }

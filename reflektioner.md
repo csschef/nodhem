@@ -29,3 +29,13 @@ Betalningen talar för Shopify. Kunden skickas vidare till Shopifys kassa, och d
 ### Tema
 
 Jag valde ett Liquid-tema byggt på Shopifys Skeleton-mall i stället för Hydrogen. Jag utgick från vad butiksägaren behöver kunna ändra utan att ringa en utvecklare. I ett Liquid-tema byter man texter och bilder i temaredigeraren, medan allt som ska gå att ändra i Hydrogen måste byggas som egna fält i admin. En Hydrogen-butik på en utvecklingsbutik kräver dessutom inloggning i butiken för att visas. Kontrollen behöver jag främst i prisskyddet, så det får en egen adminsida i React där administratören väljer produkter, sänker priser och läser loggen.
+
+### Produkterna
+
+Tillverkarna svarade inte på frågan om bilder, så jag gjorde egna påhittade produkter med GPT under märket Nodhem. Då slipper jag frågan om upphovsrätt helt. Produkterna lades in i admin med en CSV-fil och sköts sedan därifrån som i en riktig butik.
+
+### Kategori- och produktsida
+
+Sorteringen är en egen meny i stället för webbläsarens inbyggda väljare, som ser olika ut i olika webbläsare och knappt går att styla. På mobilen öppnas den som ett ark nerifrån, där den är lätt att nå med tummen. Varianter visas som knappar som laddar om sidan med rätt variant, så de fungerar utan JavaScript. Ingen produkt har varianter än, men temat ska klara det.
+
+På produktsidan står prisskyddet direkt under köpknappen, där kunden bestämmer sig. Lagerstatusen visar "Bara 3 kvar" när det är få kvar. Under produkten visas fler produkter från samma kategori. Jag valde det i stället för Shopifys automatiska rekommendationer, eftersom jag då vet vad som visas.

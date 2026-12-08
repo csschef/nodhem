@@ -1,0 +1,196 @@
+{% doc %}
+  Sorteringsmeny för en kategori. Ark nerifrån på mobil, meny under knappen på större skärmar.
+
+  @param {collection} collection - Kategorin som sorteras
+{% enddoc %}
+
+{% liquid
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  assign current_name = ''
+  for option in collection.sort_options
+    if option.value == current_sort
+      assign current_name = option.name
+    endif
+  endfor
+%}
+
+<details class="sort-menu">
+  <summary class="sort-menu__button">
+    <span class="sort-menu__label">{{ 'sort.label' | t }}:</span>
+    <span class="sort-menu__current">{{ current_name }}</span>
+    {{ 'icon-chevron-down.svg' | inline_asset_content }}
+  </summary>
+
+  <div class="sort-menu__panel">
+    <p class="sort-menu__heading">{{ 'sort.label' | t }}</p>
+    <ul class="sort-menu__list">
+      {% for option in collection.sort_options %}
+        <li>
+          <a
+            class="sort-menu__option"
+            href="{{ collection.url }}?sort_by={{ option.value }}"
+            {% if option.value == current_sort %}
+              aria-current="true"
+            {% endif %}
+          >
+            {{ option.name }}
+            {% if option.value == current_sort %}
+              {{ 'icon-check.svg' | inline_asset_content }}
+            {% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</details>
+
+{% stylesheet %}
+  .sort-menu {
+    position: relative;
+  }
+
+  .sort-menu svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke-width);
+    flex-shrink: 0;
+  }
+
+  .sort-menu__button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    list-style: none;
+    cursor: pointer;
+    transition: border-color var(--duration-fast);
+  }
+
+  .sort-menu__button::-webkit-details-marker {
+    display: none;
+  }
+
+  .sort-menu__button:hover,
+  .sort-menu[open] .sort-menu__button {
+    border-color: var(--color-accent);
+  }
+
+  .sort-menu__label {
+    color: var(--color-text-muted);
+  }
+
+  .sort-menu__current {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .sort-menu[open] .sort-menu__button svg {
+    transform: rotate(180deg);
+  }
+
+  .sort-menu__panel {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    z-index: var(--layer-dropdown);
+    width: var(--menu-width);
+    padding: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .sort-menu__heading {
+    display: none;
+  }
+
+  .sort-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sort-menu__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .sort-menu__option:hover {
+    background-color: var(--color-background);
+    color: var(--color-accent);
+  }
+
+  .sort-menu__option[aria-current] {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 749px) {
+    html:has(.sort-menu[open]) {
+      overflow: hidden;
+    }
+
+    .sort-menu[open] .sort-menu__button::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: var(--layer-overlay);
+      background-color: var(--color-overlay);
+      cursor: default;
+    }
+
+    .sort-menu__panel {
+      position: fixed;
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: var(--layer-drawer);
+      width: auto;
+      max-height: var(--sheet-max-height);
+      padding: var(--space-5) var(--space-4) var(--space-6);
+      overflow-y: auto;
+      border: 0;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sort-menu__heading {
+      display: block;
+      margin-bottom: var(--space-3);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .sort-menu__option {
+      padding-block: var(--space-3);
+      font-size: var(--font-size-lg);
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    document.querySelectorAll('.sort-menu[open]').forEach((menu) => {
+      if (!menu.contains(event.target)) menu.removeAttribute('open');
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.sort-menu[open]').forEach((menu) => {
+      menu.removeAttribute('open');
+      menu.querySelector('summary').focus();
+    });
+  });
+{% endjavascript %}

@@ -1,6 +1,15 @@
 {
+  "404": {
+    "title": "404",
+    "not_found": "Sidan hittades inte.",
+    "back_to_shopping": "Tillbaka till butiken"
+  },
   "accessibility": {
-    "skip_to_content": "Hoppa till innehållet"
+    "skip_to_content": "Hoppa till innehållet",
+    "breadcrumbs": "Du är här"
+  },
+  "general": {
+    "home": "Start"
   },
   "header": {
     "menu": "Meny",
@@ -21,7 +30,20 @@
     "sale": "Kampanj",
     "sold_out": "Slut i lager",
     "sale_price": "Kampanjpris",
-    "regular_price": "Ordinarie pris"
+    "regular_price": "Ordinarie pris",
+    "add_to_cart": "Lägg i varukorgen",
+    "quantity": "Antal",
+    "decrease": "Minska antalet",
+    "increase": "Öka antalet",
+    "in_stock": "I lager",
+    "low_stock": {
+      "one": "Bara {{ count }} kvar",
+      "other": "Bara {{ count }} kvar"
+    },
+    "save": "Du sparar {{ amount }}",
+    "works_with": "Fungerar med",
+    "description": "Om produkten",
+    "related": "Mer inom {{ collection }}"
   },
   "sections": {
     "view_all": "Visa alla",
@@ -29,11 +51,6 @@
       "one": "{{ count }} produkt",
       "other": "{{ count }} produkter"
     }
-  },
-  "404": {
-    "title": "404",
-    "not_found": "Sidan hittades inte.",
-    "back_to_shopping": "Tillbaka till butiken"
   },
   "blog": {
     "article_comments": "Kommentarer",
@@ -59,7 +76,8 @@
     }
   },
   "collections": {
-    "title": "Kategorier"
+    "title": "Kategorier",
+    "empty": "Det finns inga produkter här ännu."
   },
   "gift_card": {
     "add_to_apple_wallet": "Lägg till i Apple Wallet",
@@ -79,5 +97,14 @@
     "submit": "Sök",
     "no_results_html": "Inga resultat för {{ terms }}",
     "results_for_html": "{{ count }} resultat för {{ terms }}"
+  },
+  "sort": {
+    "label": "Sortera"
+  },
+  "pagination": {
+    "label": "Sidnumrering",
+    "previous": "Föregående sida",
+    "next": "Nästa sida",
+    "page": "Sida {{ number }}"
   }
 }

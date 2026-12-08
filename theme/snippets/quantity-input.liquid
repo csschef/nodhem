@@ -1,0 +1,105 @@
+{% doc %}
+  Antalsväljare med minus- och plusknapp. Används på produktsidan och i varukorgen.
+
+  @param {string} id - Id för fältet
+  @param {string} name - Fältets namn i formuläret
+  @param {number} [value] - Startvärde, standard 1
+  @param {number} [max] - Högsta antal
+{% enddoc %}
+
+{% assign quantity_value = value | default: 1 %}
+
+<div class="quantity">
+  <label class="visually-hidden" for="{{ id }}">{{ 'product.quantity' | t }}</label>
+  <button type="button" class="quantity__button" data-step="down" aria-label="{{ 'product.decrease' | t }}">
+    {{- 'icon-minus.svg' | inline_asset_content -}}
+  </button>
+  <input
+    class="quantity__input"
+    id="{{ id }}"
+    type="number"
+    name="{{ name }}"
+    value="{{ quantity_value }}"
+    min="1"
+    {% if max %}
+      max="{{ max }}"
+    {% endif %}
+    inputmode="numeric"
+  >
+  <button type="button" class="quantity__button" data-step="up" aria-label="{{ 'product.increase' | t }}">
+    {{- 'icon-plus.svg' | inline_asset_content -}}
+  </button>
+</div>
+
+{% stylesheet %}
+  .quantity {
+    display: inline-flex;
+    align-items: stretch;
+    height: var(--control-height);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+  }
+
+  .quantity:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  .quantity__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .quantity__button:hover {
+    color: var(--color-accent);
+  }
+
+  .quantity__button svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke-width);
+  }
+
+  .quantity__input {
+    width: var(--control-height);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    appearance: textfield;
+  }
+
+  .quantity__input::-webkit-inner-spin-button,
+  .quantity__input::-webkit-outer-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+
+  .quantity__input:focus-visible {
+    outline: none;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.quantity__button');
+    if (!button) return;
+    const input = button.parentElement.querySelector('.quantity__input');
+    if (button.dataset.step === 'up') {
+      input.stepUp();
+    } else {
+      input.stepDown();
+    }
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+{% endjavascript %}

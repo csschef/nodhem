@@ -1,0 +1,60 @@
+{% doc %}
+  Brödsmulor från startsidan via kategorin till sidan man står på.
+
+  @param {collection} [collection] - Kategorin som visas före sidans namn
+  @param {string} [title] - Sidans namn. Utan namn är kategorin sista steget.
+{% enddoc %}
+
+<nav class="breadcrumbs" aria-label="{{ 'accessibility.breadcrumbs' | t }}">
+  <ol class="breadcrumbs__list">
+    <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+    {% if collection %}
+      <li>
+        {% if title != blank %}
+          <a href="{{ collection.url }}">{{ collection.title }}</a>
+        {% else %}
+          <span aria-current="page">{{ collection.title }}</span>
+        {% endif %}
+      </li>
+    {% endif %}
+    {% if title != blank %}
+      <li><span aria-current="page">{{ title }}</span></li>
+    {% endif %}
+  </ol>
+</nav>
+
+{% stylesheet %}
+  .breadcrumbs {
+    margin-bottom: var(--space-5);
+    font-size: var(--font-size-sm);
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumbs__list li + li::before {
+    content: '/' / '';
+    margin-inline-end: var(--space-2);
+  }
+
+  .breadcrumbs a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .breadcrumbs [aria-current] {
+    color: var(--color-text);
+  }
+{% endstylesheet %}

@@ -1,0 +1,55 @@
+{% liquid
+  assign category = collection
+  unless category
+    for product_collection in product.collections
+      if product_collection.handle != 'frontpage'
+        assign category = product_collection
+        break
+      endif
+    endfor
+  endunless
+  assign shown = 0
+%}
+
+{% if category and category.products_count > 1 %}
+  <div class="section related-products">
+    <div class="section__header">
+      <h2>{{ 'product.related' | t: collection: category.title }}</h2>
+      <a class="section__link" href="{{ category.url }}">{{ 'sections.view_all' | t }}</a>
+    </div>
+
+    <ul class="product-grid">
+      {% for related in category.products %}
+        {% if related.id != product.id %}
+          <li>{% render 'product-card', product: related %}</li>
+          {% liquid
+            assign shown = shown | plus: 1
+            if shown >= section.settings.products_to_show
+              break
+            endif
+          %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.related_products",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

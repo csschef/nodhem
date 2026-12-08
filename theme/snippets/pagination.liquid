@@ -1,0 +1,107 @@
+{% doc %}
+  Sidnumrering med föregående, sidnummer och nästa. Visas bara när det finns fler än en sida.
+
+  @param {paginate} paginate - Objektet från taggen paginate
+{% enddoc %}
+
+{% if paginate.pages > 1 %}
+  <nav class="pagination" aria-label="{{ 'pagination.label' | t }}">
+    <ul class="pagination__list">
+      <li>
+        {% if paginate.previous %}
+          <a class="pagination__item" href="{{ paginate.previous.url }}" aria-label="{{ 'pagination.previous' | t }}">
+            {{- 'icon-chevron-left.svg' | inline_asset_content -}}
+          </a>
+        {% else %}
+          <span class="pagination__item pagination__item--disabled" aria-hidden="true">
+            {{- 'icon-chevron-left.svg' | inline_asset_content -}}
+          </span>
+        {% endif %}
+      </li>
+
+      {% for part in paginate.parts %}
+        <li>
+          {% if part.is_link %}
+            <a class="pagination__item" href="{{ part.url }}" aria-label="{{ 'pagination.page' | t: number: part.title }}">
+              {{- part.title -}}
+            </a>
+          {% elsif part.title contains 'hellip' %}
+            <span class="pagination__item pagination__item--gap">{{ part.title }}</span>
+          {% else %}
+            <span class="pagination__item pagination__item--current" aria-current="page">{{ part.title }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+
+      <li>
+        {% if paginate.next %}
+          <a class="pagination__item" href="{{ paginate.next.url }}" aria-label="{{ 'pagination.next' | t }}">
+            {{- 'icon-chevron-right.svg' | inline_asset_content -}}
+          </a>
+        {% else %}
+          <span class="pagination__item pagination__item--disabled" aria-hidden="true">
+            {{- 'icon-chevron-right.svg' | inline_asset_content -}}
+          </span>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+{% endif %}
+
+{% stylesheet %}
+  .pagination {
+    margin-top: var(--space-7);
+  }
+
+  .pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pagination__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-height);
+    height: var(--control-height);
+    padding-inline: var(--space-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .pagination__item svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke-width);
+  }
+
+  a.pagination__item:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .pagination__item--current {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .pagination__item--disabled {
+    color: var(--color-border);
+  }
+
+  .pagination__item--gap {
+    border-color: transparent;
+    background: none;
+  }
+{% endstylesheet %}

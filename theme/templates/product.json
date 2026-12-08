@@ -1,20 +1,34 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
       "type": "product",
-      "settings": {}
+      "blocks": {
+        "price_protection": {
+          "type": "perk",
+          "settings": {
+            "icon": "price-tag",
+            "text": "<strong>Prisskydd i 14 dagar.</strong> Sänks priset efter ditt köp får du mellanskillnaden som rabattkod."
+          }
+        },
+        "delivery": {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "text": "<strong>Fri frakt över 500 kr.</strong> Leverans inom 1 till 3 vardagar."
+          }
+        }
+      },
+      "block_order": ["price_protection", "delivery"],
+      "settings": {
+        "low_stock_threshold": 5
+      }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "products_to_show": 5
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["main", "related"]
 }

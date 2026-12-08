@@ -116,6 +116,7 @@ h2,
 h3 {
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
+  text-wrap: balance;
 }
 
 h1 {
@@ -161,6 +162,13 @@ a {
   background-color: var(--color-accent-hover);
 }
 
+.button:disabled {
+  border-color: var(--color-border);
+  background-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
 .button--secondary {
   border-color: var(--color-border);
   background-color: var(--color-surface);
@@ -195,6 +203,10 @@ a {
   text-decoration: underline;
 }
 
+.section--main {
+  padding-block-start: var(--space-5);
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--product-card-min-width), 1fr));
@@ -207,6 +219,10 @@ a {
 @media (max-width: 749px) {
   .section {
     padding-block-start: var(--space-7);
+  }
+
+  .section--main {
+    padding-block-start: var(--space-4);
   }
 
   .product-grid {
