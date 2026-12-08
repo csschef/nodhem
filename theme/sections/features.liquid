@@ -1,0 +1,110 @@
+<div class="section features">
+  <ul class="features__list">
+    {% for block in section.blocks %}
+      <li class="features__item" {{ block.shopify_attributes }}>
+        <span class="features__icon" aria-hidden="true">
+          {{ 'icon-' | append: block.settings.icon | append: '.svg' | inline_asset_content }}
+        </span>
+        <div>
+          <h2 class="features__title">{{ block.settings.title }}</h2>
+          {% if block.settings.text != blank %}
+            <p class="features__text">{{ block.settings.text }}</p>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .features__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--column-min-width), 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    list-style: none;
+  }
+
+  .features__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .features__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-background);
+    color: var(--color-accent);
+  }
+
+  .features__icon svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    stroke-width: var(--icon-stroke-width);
+  }
+
+  .features__title {
+    font-size: var(--font-size-md);
+  }
+
+  .features__text {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.features",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "t:general.feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:labels.icon",
+          "options": [
+            { "value": "price-tag", "label": "t:options.icon.price_tag" },
+            { "value": "truck", "label": "t:options.icon.truck" },
+            { "value": "home", "label": "t:options.icon.home" },
+            { "value": "chat", "label": "t:options.icon.chat" }
+          ],
+          "default": "price-tag"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.heading",
+          "default": "Rubrik"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.features",
+      "blocks": [
+        { "type": "feature" },
+        { "type": "feature" },
+        { "type": "feature" }
+      ]
+    }
+  ]
+}
+{% endschema %}

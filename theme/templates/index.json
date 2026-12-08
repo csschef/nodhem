@@ -1,20 +1,77 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "image": "shopify://shop_images/living_room.png",
+        "heading": "Ett smartare hem, en pryl i taget",
+        "text": "<p>Sensorer, belysning och styrning som fungerar med Zigbee, Matter och Home Assistant.</p>",
+        "button_label": "Se sortimentet",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "price": {
+          "type": "feature",
+          "settings": {
+            "icon": "price-tag",
+            "title": "Prisskydd i 14 dagar",
+            "text": "Sänks priset efter ditt köp får du mellanskillnaden som rabattkod."
+          }
+        },
+        "delivery": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Fri frakt över 500 kr",
+            "text": "Leverans inom 1 till 3 vardagar."
+          }
+        },
+        "local": {
+          "type": "feature",
+          "settings": {
+            "icon": "home",
+            "title": "Fungerar med Home Assistant",
+            "text": "Vi väljer prylar som går att styra lokalt."
+          }
+        },
+        "support": {
+          "type": "feature",
+          "settings": {
+            "icon": "chat",
+            "title": "Hjälp att välja rätt",
+            "text": "Fråga oss vad som passar just ditt hem."
+          }
+        }
+      },
+      "block_order": ["price", "delivery", "local", "support"],
       "settings": {}
+    },
+    "categories": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "Kategorier",
+        "collections": [
+          "belysning",
+          "sensorer",
+          "sakerhet",
+          "styrning",
+          "varme-och-energi",
+          "hubbar-och-roststyrning",
+          "bygg-sjalv"
+        ]
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Utvalda produkter",
+        "collection": "frontpage",
+        "products_to_show": 8
+      }
     }
   },
-  "order": [
-    "main"
-  ]
+  "order": ["hero", "features", "categories", "featured"]
 }

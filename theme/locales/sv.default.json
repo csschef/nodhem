@@ -17,6 +17,19 @@
   "footer": {
     "payment_methods": "Betalsätt"
   },
+  "product": {
+    "sale": "Kampanj",
+    "sold_out": "Slut i lager",
+    "sale_price": "Kampanjpris",
+    "regular_price": "Ordinarie pris"
+  },
+  "sections": {
+    "view_all": "Visa alla",
+    "product_count": {
+      "one": "{{ count }} produkt",
+      "other": "{{ count }} produkter"
+    }
+  },
   "404": {
     "title": "404",
     "not_found": "Sidan hittades inte.",
