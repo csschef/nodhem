@@ -1,18 +1,67 @@
 {% style %}
-  {% # Loads all font variantions with display: swap %}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  {%- assign accent_brightness = settings.accent_color | color_brightness -%}
+  {%- assign sale_brightness = settings.sale_color | color_brightness -%}
 
   :root {
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-weight-regular: {{ settings.type_primary_font.weight }};
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: clamp(1.75rem, 1.5rem + 1vw, 2rem);
+    --font-size-3xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
+
+    --radius-md: {{ settings.corner_radius }}px;
+    --radius-sm: calc(var(--radius-md) / 2);
+    --radius-lg: calc(var(--radius-md) * 2);
+    --radius-pill: 999px;
+    --border-width: 1px;
+
     --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
-    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --color-surface: {{ settings.surface_color }};
+    --color-text: {{ settings.text_color }};
+    --color-text-muted: {{ settings.text_muted_color }};
+    --color-border: {{ settings.border_color }};
+    --color-accent: {{ settings.accent_color }};
+    --color-accent-hover: {{ settings.accent_color | color_darken: 8 }};
+    --color-on-accent: {% if accent_brightness > 150 %}{{ settings.text_color }}{% else %}#FFFFFF{% endif %};
+    --color-sale: {{ settings.sale_color }};
+    --color-on-sale: {% if sale_brightness > 150 %}{{ settings.text_color }}{% else %}#FFFFFF{% endif %};
+    --color-success: {{ settings.success_color }};
+    --color-error: {{ settings.error_color }};
+
+    --shadow-sm: 0 1px 2px {{ settings.text_color | color_modify: 'alpha', 0.06 }};
+    --shadow-md: 0 4px 12px {{ settings.text_color | color_modify: 'alpha', 0.08 }};
+    --shadow-lg: 0 12px 32px {{ settings.text_color | color_modify: 'alpha', 0.12 }};
+
+    --focus-ring: 2px solid var(--color-accent);
+    --focus-offset: 2px;
+    --duration-fast: 150ms;
   }
 {% endstyle %}
