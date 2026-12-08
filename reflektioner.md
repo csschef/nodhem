@@ -19,3 +19,13 @@ Butiken säljer smarta hem-prylar som sensorer, Zigbee och ESP-kort. Det är mit
 ### Plattform
 
 Jag valde Shopify främst för att det är den största plattformen, vilket gör kunskapen värdefull. Kursen bygger också på Shopify, och Admin API har allt prisskyddet behöver.
+
+## 8 december
+
+### Betalningen
+
+Betalningen talar för Shopify. Kunden skickas vidare till Shopifys kassa, och då är det Shopify som ansvarar för att betalningen fungerar. WooCommerce ger mer kontroll eftersom betalningen sköts på den egna servern, men då ligger också ansvaret där.
+
+### Tema
+
+Jag valde ett Liquid-tema byggt på Shopifys Skeleton-mall i stället för Hydrogen. Jag utgick från vad butiksägaren behöver kunna ändra utan att ringa en utvecklare. I ett Liquid-tema byter man texter och bilder i temaredigeraren, medan allt som ska gå att ändra i Hydrogen måste byggas som egna fält i admin. En Hydrogen-butik på en utvecklingsbutik kräver dessutom inloggning i butiken för att visas. Kontrollen behöver jag främst i prisskyddet, så det får en egen adminsida i React där administratören väljer produkter, sänker priser och läser loggen.
