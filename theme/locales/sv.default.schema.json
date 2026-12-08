@@ -1,0 +1,82 @@
+{
+  "general": {
+    "404": "Sidan hittades inte",
+    "article": "Artikel",
+    "block": "Block",
+    "blog": "Blogg",
+    "cart": "Varukorg",
+    "collection": "Kategori",
+    "collections": "Kategorier",
+    "collection_card": "Kategorikort",
+    "collections_grid": "Kategorirutnät",
+    "colors": "Färger",
+    "column": "Kolumn",
+    "content": "Innehåll",
+    "custom_section": "Egen sektion",
+    "fonts": "Typsnitt",
+    "footer": "Sidfot",
+    "group": "Grupp",
+    "header": "Sidhuvud",
+    "layout": "Layout",
+    "main": "Huvudinnehåll",
+    "page": "Sida",
+    "password": "Lösenord",
+    "primary": "Huvudtypsnitt",
+    "product": "Produkt",
+    "row": "Rad",
+    "search": "Sök",
+    "secondary": "Sekundär",
+    "section": "Sektion",
+    "settings": "Inställningar",
+    "sidebar": "Sidofält",
+    "text": "Text",
+    "theme": "Tema",
+    "typography": "Typografi"
+  },
+  "labels": {
+    "accent": "Accentfärg (knappar och länkar)",
+    "alignment": "Justering",
+    "background": "Bakgrund",
+    "border": "Linjer",
+    "corner_radius": "Hörnradie",
+    "error": "Fel",
+    "grid_gap": "Avstånd i rutnätet",
+    "grid_item_width": "Bredd på rutorna",
+    "layout_direction": "Riktning",
+    "menu": "Meny",
+    "padding": "Inre avstånd",
+    "page_margin": "Sidmarginal",
+    "page_width": "Sidbredd",
+    "sale": "Kampanj",
+    "show_payment_icons": "Visa betalikoner",
+    "success": "I lager",
+    "surface": "Kort och fält",
+    "text": "Text",
+    "text_muted": "Dämpad text",
+    "text_style": "Textstil"
+  },
+  "options": {
+    "alignment": {
+      "left": "Vänster",
+      "center": "Mitten",
+      "right": "Höger"
+    },
+    "direction": {
+      "horizontal": "Vågrät",
+      "vertical": "Lodrät"
+    },
+    "page_width": {
+      "narrow": "Smal",
+      "wide": "Bred"
+    },
+    "size": {
+      "large": "Stor",
+      "small": "Liten"
+    },
+    "text_style": {
+      "title": "Rubrik",
+      "subtitle": "Underrubrik",
+      "normal": "Brödtext"
+    }
+  }
+}

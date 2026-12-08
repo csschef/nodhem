@@ -1,0 +1,52 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "Sidan hittades inte.",
+    "back_to_shopping": "Tillbaka till butiken"
+  },
+  "blog": {
+    "article_comments": "Kommentarer",
+    "article_metadata_html": "{{ date }} av {{ author }}",
+    "comment_form_body": "Kommentar",
+    "comment_form_email": "E-post",
+    "comment_form_name": "Namn",
+    "comment_form_submit": "Skicka",
+    "comment_form_title": "Skriv en kommentar"
+  },
+  "cart": {
+    "checkout": "Till kassan",
+    "title": "Varukorg",
+    "update": "Uppdatera",
+    "remove": "Ta bort"
+  },
+  "customers": {
+    "login": {
+      "email": "E-post",
+      "password": "Lösenord",
+      "submit": "Logga in",
+      "title": "Logga in"
+    }
+  },
+  "collections": {
+    "title": "Kategorier"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Lägg till i Apple Wallet",
+    "card": "Presentkort",
+    "expired": "Presentkortet har gått ut",
+    "expires_on": "Gäller till {{ expires_on }}",
+    "use_at_checkout": "Använd presentkortet i kassan"
+  },
+  "password": {
+    "title": "Butiken är inte öppen än",
+    "password": "Lösenord",
+    "enter": "Gå in"
+  },
+  "search": {
+    "title": "Sök",
+    "placeholder": "Sök bland produkter, sidor och artiklar",
+    "submit": "Sök",
+    "no_results_html": "Inga resultat för {{ terms }}",
+    "results_for_html": "{{ count }} resultat för {{ terms }}"
+  }
+}
