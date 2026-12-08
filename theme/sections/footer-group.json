@@ -1,20 +1,46 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "type": "footer",
   "name": "t:general.footer",
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "about": {
+          "type": "text",
+          "settings": {
+            "heading": "Nodhem",
+            "text": "<p>Prylar för det smarta hemmet: sensorer, belysning, styrning och utvecklingskort.</p>"
+          }
+        },
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Handla",
+            "menu": "main-menu"
+          }
+        },
+        "service": {
+          "type": "menu",
+          "settings": {
+            "heading": "Kundservice",
+            "menu": "footer"
+          }
+        },
+        "project": {
+          "type": "text",
+          "settings": {
+            "heading": "Om projektet",
+            "text": "<p>Nodhem är ett studentprojekt. Produkterna är påhittade och inga riktiga köp görs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "about",
+        "shop",
+        "service",
+        "project"
+      ],
       "settings": {
-        "menu": "",
         "show_payment_icons": true
       }
     }

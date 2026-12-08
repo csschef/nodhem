@@ -48,6 +48,7 @@
     --icon-stroke-width: 1.5;
     --drawer-width: min(85vw, 22rem);
     --search-width: 36rem;
+    --column-min-width: 12rem;
 
     --layer-header: 10;
     --layer-overlay: 20;
@@ -70,6 +71,10 @@
     --shadow-md: 0 4px 12px {{ settings.text_color | color_modify: 'alpha', 0.08 }};
     --shadow-lg: 0 12px 32px {{ settings.text_color | color_modify: 'alpha', 0.12 }};
     --color-overlay: {{ settings.text_color | color_modify: 'alpha', 0.4 }};
+    --color-inverse-background: {{ settings.text_color }};
+    --color-inverse-text: {{ settings.surface_color }};
+    --color-inverse-text-muted: {{ settings.surface_color | color_modify: 'alpha', 0.72 }};
+    --color-inverse-border: {{ settings.surface_color | color_modify: 'alpha', 0.16 }};
 
     --focus-ring: 2px solid var(--color-accent);
     --focus-offset: 2px;

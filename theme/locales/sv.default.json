@@ -14,6 +14,9 @@
       "other": "{{ count }} varor"
     }
   },
+  "footer": {
+    "payment_methods": "Betalsätt"
+  },
   "404": {
     "title": "404",
     "not_found": "Sidan hittades inte.",
