@@ -13,9 +13,10 @@
     assign average_label = 'reviews.average_label' | t: rating: average_text
   endif
 
-  if customer
-    assign author_name = customer.first_name | default: 'Kund'
-    if customer.first_name != blank and customer.last_name != blank
+  assign author_name = ''
+  if customer.first_name != blank
+    assign author_name = customer.first_name
+    if customer.last_name != blank
       assign initial = customer.last_name | slice: 0 | upcase
       assign author_name = author_name | append: ' ' | append: initial | append: '.'
     endif
@@ -104,17 +105,20 @@
             </fieldset>
 
             <div class="review-form__field">
-              <label class="review-form__label" for="{{ form_id }}-title">{{ 'reviews.form.title' | t }}</label>
+              <label class="review-form__label" for="{{ form_id }}-name">{{ 'reviews.form.name' | t }}</label>
               <input
                 class="review-form__input"
                 type="text"
-                name="title"
-                id="{{ form_id }}-title"
-                maxlength="80"
-                aria-describedby="{{ form_id }}-title-error"
+                name="name"
+                id="{{ form_id }}-name"
+                value="{{ author_name | escape }}"
+                maxlength="40"
+                autocomplete="nickname"
+                aria-describedby="{{ form_id }}-name-hint {{ form_id }}-name-error"
               >
-              <p class="review-form__error" id="{{ form_id }}-title-error" data-error-for="title">
-                {{ 'reviews.form.title_required' | t }}
+              <p class="review-form__hint" id="{{ form_id }}-name-hint">{{ 'reviews.form.name_hint' | t }}</p>
+              <p class="review-form__error" id="{{ form_id }}-name-error" data-error-for="name">
+                {{ 'reviews.form.name_required' | t }}
               </p>
             </div>
 
@@ -133,7 +137,6 @@
               </p>
             </div>
 
-            <p class="review-form__hint">{{ 'reviews.form.shown_as' | t: name: author_name }}</p>
             <button class="button" type="submit">{{ 'reviews.form.submit' | t }}</button>
             <p class="review-form__status" role="status"></p>
           </form>
@@ -152,10 +155,9 @@
               <article class="review">
                 <div class="review__header">
                   {% render 'stars', rating: review.rating.value.rating, label: review_label %}
-                  <h3 class="review__title">{{ review.title.value }}</h3>
+                  <h3 class="review__author">{{ review.author.value }}</h3>
                 </div>
                 <p class="review__meta">
-                  <span>{{ review.author.value }}</span>
                   {% if review.submitted_at.value %}
                     <time datetime="{{ review.submitted_at.value | date: '%Y-%m-%d' }}">
                       {{- review.submitted_at.value | date: '%Y-%m-%d' -}}
@@ -402,7 +404,7 @@
     gap: var(--space-2) var(--space-3);
   }
 
-  .review__title {
+  .review__author {
     font-size: var(--font-size-md);
     font-weight: var(--font-weight-bold);
   }
@@ -463,12 +465,13 @@
     const review = {
       productId: form.dataset.productId,
       rating: Number(data.get('rating')),
-      title: String(data.get('title') ?? '').trim(),
+      name: String(data.get('name') ?? '').trim(),
       text: String(data.get('text') ?? '').trim(),
     };
 
-    const missing = ['rating', 'title', 'text'].filter((name) => !review[name]);
-    for (const name of ['rating', 'title', 'text']) {
+    const fields = ['rating', 'name', 'text'];
+    const missing = fields.filter((name) => !review[name]);
+    for (const name of fields) {
       const isMissing = missing.includes(name);
       form.querySelector(`[data-error-for="${name}"]`).classList.toggle('is-visible', isMissing);
       form.querySelectorAll(`[name="${name}"]`).forEach((field) => {

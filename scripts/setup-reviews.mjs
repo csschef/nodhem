@@ -28,11 +28,24 @@ async function graphql(query, variables) {
   return body.data
 }
 
-const existing = await graphql(`{ metaobjectDefinitionByType(type: "nodhem_review") { id } }`)
+const existing = await graphql(`{ metaobjectDefinitionByType(type: "nodhem_review") { id fieldDefinitions { key } } }`)
 let definitionId = existing.metaobjectDefinitionByType?.id
 
 if (definitionId) {
-  console.log('Recensionstypen finns redan:', definitionId)
+  const keys = existing.metaobjectDefinitionByType.fieldDefinitions.map((field) => field.key)
+  const fieldDefinitions = [{ update: { key: 'author', validations: [{ name: 'max', value: '40' }] } }]
+  if (keys.includes('title')) fieldDefinitions.unshift({ delete: { key: 'title' } })
+
+  const { metaobjectDefinitionUpdate: result } = await graphql(
+    `mutation ($id: ID!, $definition: MetaobjectDefinitionUpdateInput!) {
+      metaobjectDefinitionUpdate(id: $id, definition: $definition) {
+        userErrors { field message }
+      }
+    }`,
+    { id: definitionId, definition: { displayNameKey: 'author', fieldDefinitions } },
+  )
+  if (result.userErrors.length) throw new Error(JSON.stringify(result.userErrors))
+  console.log('Recensionstypen uppdaterad:', definitionId)
 } else {
   const { metaobjectDefinitionCreate: result } = await graphql(
     `mutation ($definition: MetaobjectDefinitionCreateInput!) {
@@ -45,7 +58,7 @@ if (definitionId) {
       definition: {
         type: 'nodhem_review',
         name: 'Recension',
-        displayNameKey: 'title',
+        displayNameKey: 'author',
         access: { storefront: 'PUBLIC_READ' },
         capabilities: { publishable: { enabled: true } },
         fieldDefinitions: [
@@ -60,9 +73,8 @@ if (definitionId) {
               { name: 'scale_max', value: '5' },
             ],
           },
-          { key: 'title', name: 'Rubrik', type: 'single_line_text_field', required: true, validations: [{ name: 'max', value: '80' }] },
+          { key: 'author', name: 'Namn', type: 'single_line_text_field', required: true, validations: [{ name: 'max', value: '40' }] },
           { key: 'body', name: 'Text', type: 'multi_line_text_field', required: true, validations: [{ name: 'max', value: '2000' }] },
-          { key: 'author', name: 'Namn', type: 'single_line_text_field', required: true },
           { key: 'verified', name: 'Verifierat köp', type: 'boolean' },
           { key: 'submitted_at', name: 'Skickad', type: 'date' },
         ],

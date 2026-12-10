@@ -2,35 +2,27 @@ import { createHmac } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { shopifyGraphql } from './shopify.js';
 
-type ReviewInput = { productId: string; rating: number; title: string; text: string };
+type ReviewInput = { productId: string; rating: number; name: string; text: string };
 
 type ReviewContext = {
   product: { reviews: { value: string } | null } | null;
-  customer: { firstName: string | null; lastName: string | null } | null;
   orders: { nodes: { lineItems: { nodes: { product: { id: string } | null }[] } }[] };
 };
 
 type UserError = { message: string; code: string | null };
 
 function parseReview(body: unknown): ReviewInput | null {
-  const { productId, rating, title, text } = (body ?? {}) as Record<string, unknown>;
-  const cleanTitle = typeof title === 'string' ? title.trim() : '';
+  const { productId, rating, name, text } = (body ?? {}) as Record<string, unknown>;
+  const cleanName = typeof name === 'string' ? name.trim() : '';
   const cleanText = typeof text === 'string' ? text.trim() : '';
   const stars = Number(rating);
 
   if (typeof productId !== 'string' || !/^\d+$/.test(productId)) return null;
   if (!Number.isInteger(stars) || stars < 1 || stars > 5) return null;
-  if (cleanTitle.length < 1 || cleanTitle.length > 80) return null;
+  if (cleanName.length < 1 || cleanName.length > 40) return null;
   if (cleanText.length < 1 || cleanText.length > 2000) return null;
 
-  return { productId, rating: stars, title: cleanTitle, text: cleanText };
-}
-
-function displayName(customer: ReviewContext['customer']) {
-  const first = customer?.firstName?.trim();
-  const last = customer?.lastName?.trim();
-  if (!first) return 'Kund';
-  return last ? `${first} ${last[0].toUpperCase()}.` : first;
+  return { productId, rating: stars, name: cleanName, text: cleanText };
 }
 
 function reviewHandle(productId: string, customerId: string) {
@@ -56,12 +48,11 @@ export async function createReview(req: Request, res: Response) {
 
   const productGid = `gid://shopify/Product/${review.productId}`;
   const context = await shopifyGraphql<ReviewContext>(
-    `query ($product: ID!, $customer: ID!, $orders: String!) {
+    `query ($product: ID!, $orders: String!) {
       product(id: $product) { reviews: metafield(namespace: "custom", key: "reviews") { value } }
-      customer(id: $customer) { firstName lastName }
       orders(first: 50, query: $orders) { nodes { lineItems(first: 50) { nodes { product { id } } } } }
     }`,
-    { product: productGid, customer: `gid://shopify/Customer/${customerId}`, orders: `customer_id:${customerId}` },
+    { product: productGid, orders: `customer_id:${customerId}` },
   );
 
   if (!context.product) {
@@ -90,9 +81,8 @@ export async function createReview(req: Request, res: Response) {
         fields: [
           { key: 'product', value: productGid },
           { key: 'rating', value: JSON.stringify({ value: String(review.rating), scale_min: '1', scale_max: '5' }) },
-          { key: 'title', value: review.title },
+          { key: 'author', value: review.name },
           { key: 'body', value: review.text },
-          { key: 'author', value: displayName(context.customer) },
           { key: 'verified', value: String(verified) },
           { key: 'submitted_at', value: new Date().toISOString().slice(0, 10) },
         ],
