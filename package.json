@@ -1,0 +1,7 @@
+{
+  "name": "nodhem",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file=.env scripts/dev.mjs"
+  }
+}
