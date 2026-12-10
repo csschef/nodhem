@@ -65,7 +65,20 @@
     "checkout": "Till kassan",
     "title": "Varukorg",
     "update": "Uppdatera",
-    "remove": "Ta bort"
+    "remove": "Ta bort",
+    "remove_item": "Ta bort {{ title }}",
+    "item_count": {
+      "one": "{{ count }} vara",
+      "other": "{{ count }} varor"
+    },
+    "empty": "Din varukorg är tom.",
+    "continue_shopping": "Fortsätt handla",
+    "summary": "Sammanfattning",
+    "subtotal": "Delsumma",
+    "unit_price": "Styckpris",
+    "line_total": "Summa",
+    "taxes_included": "Inklusive moms. Frakt och rabattkoder läggs till i kassan.",
+    "taxes_excluded": "Moms, frakt och rabattkoder läggs till i kassan."
   },
   "customers": {
     "login": {

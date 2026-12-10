@@ -39,3 +39,15 @@ Tillverkarna svarade inte på frågan om bilder, så jag gjorde egna påhittade 
 Sorteringen är en egen meny i stället för webbläsarens inbyggda väljare, som ser olika ut i olika webbläsare och knappt går att styla. På mobilen öppnas den som ett ark nerifrån, där den är lätt att nå med tummen. Varianter visas som knappar som laddar om sidan med rätt variant, så de fungerar utan JavaScript. Ingen produkt har varianter än, men temat ska klara det.
 
 På produktsidan står prisskyddet direkt under köpknappen, där kunden bestämmer sig. Lagerstatusen visar "Bara 3 kvar" när det är få kvar. Under produkten visas fler produkter från samma kategori. Jag valde det i stället för Shopifys automatiska rekommendationer, eftersom jag då vet vad som visas.
+
+## 10 december
+
+### Startkommando
+
+Jag lade till `npm run dev` som startar temat. Butikens lösenord läses från `.env`, så det hamnar aldrig i git, och samma kommando kan senare starta prisskyddets server också.
+
+### Varukorg
+
+Varukorgen är en vanlig sida där antalet skickas med ett formulär, så den fungerar även utan JavaScript. Med JavaScript uppdateras sidan direkt när kunden ändrar antalet. Antalsväljaren är samma som på produktsidan. Sammanfattningen visar hur mycket kunden sparar på kampanjpriser, och att rabattkoder läggs till i kassan, eftersom det är där prisskyddets koder används.
+
+Den lokala förhandsvisningen kunde inte lägga varor i varukorgen, så varukorgen testades via Shopifys förhandsvisningslänk i stället.
