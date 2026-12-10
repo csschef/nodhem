@@ -2,6 +2,7 @@
   "name": "nodhem",
   "private": true,
   "scripts": {
-    "dev": "node --env-file=.env scripts/dev.mjs"
+    "dev": "node --env-file=.env scripts/dev.mjs",
+    "setup:reviews": "node --env-file=.env scripts/setup-reviews.mjs"
   }
 }
