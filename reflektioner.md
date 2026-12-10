@@ -59,3 +59,11 @@ Prisskyddet blir en egen server med en egen React-sida i stället för en inbäd
 ### Databas
 
 Prisskyddets logg och skydd sparas i Postgres hos Neon. Jag föredrar Postgres, och Neons gratisnivå räcker gott för min användning. Det som avgjorde mot Supabase var att Neon inte pausar projekt som inte används. Supabase pausar gratisprojekt efter sju dagar utan aktivitet, och butiken ska fungera även när någon tittar på den långt senare (t.ex. en rekryterare). Shopify är fortfarande källan för produkter, ordrar och rabattkoder.
+
+### Drift
+
+Servern och adminsidan läggs på Vercel. Jag har deployat där förut, gratisnivån räcker och funktionerna somnar inte när ingen använder dem.
+
+### Hur kunden får koden
+
+Kunden får rabattkoden både i ett mejl genom Resend och på sitt konto i butiken. Mejlet är det som jag vet når kunden, och på kontot finns koden kvar även om mejlet försvinner i inkorgen vilket är en risk om jag inte har en verifierad domän med SPF, DKIM och DMARC. Eftersom jag inte har en egen domän kommer dessutom Resend mejlet endast till min inkorg. Men det räcker för testsyfte.
