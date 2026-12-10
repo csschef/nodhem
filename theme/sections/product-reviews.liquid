@@ -23,6 +23,8 @@
   endif
 
   assign form_id = 'ReviewForm-' | append: section.id
+  assign list_id = 'ReviewList-' | append: section.id
+  assign reviews_shown = section.settings.reviews_shown
 %}
 
 <div class="section product-reviews" id="reviews">
@@ -148,11 +150,11 @@
       {% endif %}
 
       {% if review_count > 0 %}
-        <ul class="product-reviews__list">
+        <ul class="product-reviews__list" id="{{ list_id }}">
           {% for review in reviews %}
             {% assign review_label = 'reviews.average_label' | t: rating: review.rating.value.rating %}
-            <li>
-              <article class="review">
+            <li {% if forloop.index > reviews_shown %}hidden{% endif %}>
+              <article class="review" tabindex="-1">
                 <div class="review__header">
                   {% render 'stars', rating: review.rating.value.rating, label: review_label %}
                   <h3 class="review__author">{{ review.author.value }}</h3>
@@ -175,6 +177,18 @@
             </li>
           {% endfor %}
         </ul>
+
+        {% if review_count > reviews_shown %}
+          <button
+            type="button"
+            class="button button--secondary product-reviews__more"
+            data-step="{{ reviews_shown }}"
+            aria-controls="{{ list_id }}"
+          >
+            {{ 'reviews.show_more' | t }}
+            <span class="product-reviews__remaining">({{ review_count | minus: reviews_shown }})</span>
+          </button>
+        {% endif %}
       {% endif %}
 
       {% if section.settings.note != blank %}
@@ -397,6 +411,14 @@
     border-top: var(--border-width) solid var(--color-border);
   }
 
+  .review:focus {
+    outline: none;
+  }
+
+  .product-reviews__remaining {
+    color: var(--color-text-muted);
+  }
+
   .review__header {
     display: flex;
     flex-wrap: wrap;
@@ -449,6 +471,26 @@
 {% endstylesheet %}
 
 {% javascript %}
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.product-reviews__more');
+    if (!button) return;
+
+    const list = document.getElementById(button.getAttribute('aria-controls'));
+    const hiddenItems = list.querySelectorAll(':scope > li[hidden]');
+    const nextItems = [...hiddenItems].slice(0, Number(button.dataset.step));
+    nextItems.forEach((item) => {
+      item.hidden = false;
+    });
+    nextItems[0]?.querySelector('.review').focus();
+
+    const remaining = hiddenItems.length - nextItems.length;
+    if (remaining > 0) {
+      button.querySelector('.product-reviews__remaining').textContent = `(${remaining})`;
+    } else {
+      button.remove();
+    }
+  });
+
   document.addEventListener('input', (event) => {
     const form = event.target.closest('.review-form');
     if (!form || !event.target.name) return;
@@ -523,6 +565,15 @@
 {
   "name": "t:general.product_reviews",
   "settings": [
+    {
+      "type": "range",
+      "id": "reviews_shown",
+      "label": "t:labels.reviews_shown",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
     {
       "type": "inline_richtext",
       "id": "note",
