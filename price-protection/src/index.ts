@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { verifyAppProxy } from './app-proxy.js';
+import { createReview } from './reviews.js';
 
 const app = express();
 
@@ -9,9 +10,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.get('/api/proxy/whoami', verifyAppProxy, (_req, res) => {
-  res.json({ customer: res.locals.customerId });
-});
+app.post('/api/proxy/reviews', verifyAppProxy, createReview);
 
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err);
