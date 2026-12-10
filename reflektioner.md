@@ -51,3 +51,11 @@ Jag lade till `npm run dev` som startar temat. Butikens lösenord läses från `
 Varukorgen är en vanlig sida där antalet skickas med ett formulär, så den fungerar även utan JavaScript. Med JavaScript uppdateras sidan direkt när kunden ändrar antalet. Antalsväljaren är samma som på produktsidan. Sammanfattningen visar hur mycket kunden sparar på kampanjpriser, och att rabattkoder läggs till i kassan, eftersom det är där prisskyddets koder används.
 
 Den lokala förhandsvisningen kunde inte lägga varor i varukorgen, så varukorgen testades via Shopifys förhandsvisningslänk i stället.
+
+### Prisskyddet som egen app
+
+Prisskyddet blir en egen server med en egen React-sida i stället för en inbäddad Shopify-app. Jag vill ha kontroll över koden, och stacken är densamma som i min förra e-handel. En inbäddad app hade gett inloggning via Shopify, men också ett ramverk med mycket färdig kod som inte är min. Servern pratar med Shopify via Admin API och GraphQL.
+
+### Databas
+
+Prisskyddets logg och skydd sparas i Postgres hos Neon. Jag föredrar Postgres, och Neons gratisnivå räcker gott för min användning. Det som avgjorde mot Supabase var att Neon inte pausar projekt som inte används. Supabase pausar gratisprojekt efter sju dagar utan aktivitet, och butiken ska fungera även när någon tittar på den långt senare (t.ex. en rekryterare). Shopify är fortfarande källan för produkter, ordrar och rabattkoder.
