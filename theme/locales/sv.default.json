@@ -45,6 +45,40 @@
     "description": "Om produkten",
     "related": "Mer inom {{ collection }}"
   },
+  "reviews": {
+    "title": "Recensioner",
+    "average_label": "Betyg {{ rating }} av 5",
+    "count": {
+      "one": "{{ count }} recension",
+      "other": "{{ count }} recensioner"
+    },
+    "based_on": {
+      "one": "Baserat på {{ count }} recension",
+      "other": "Baserat på {{ count }} recensioner"
+    },
+    "stars": {
+      "one": "{{ count }} stjärna",
+      "other": "{{ count }} stjärnor"
+    },
+    "empty": "Inga recensioner än. Bli först med att berätta vad du tycker.",
+    "verified": "Verifierat köp",
+    "write": "Skriv en recension",
+    "login_to_write": "Logga in för att skriva en recension",
+    "form": {
+      "rating": "Ditt betyg",
+      "title": "Rubrik",
+      "text": "Din recension",
+      "shown_as": "Recensionen visas med namnet {{ name }} när den har granskats.",
+      "submit": "Skicka recension",
+      "rating_required": "Välj ett betyg.",
+      "title_required": "Skriv en rubrik.",
+      "text_required": "Skriv några ord om produkten.",
+      "success": "Tack! Din recension visas när den har granskats.",
+      "already_reviewed": "Du har redan recenserat den här produkten.",
+      "login_required": "Du behöver logga in igen för att skicka recensionen.",
+      "failed": "Något gick fel. Försök igen om en stund."
+    }
+  },
   "sections": {
     "view_all": "Visa alla",
     "product_count": {

@@ -41,6 +41,8 @@
     <h3 class="product-card__title">{{ product.title }}</h3>
   </a>
 
+  {% render 'product-rating', product: product %}
+
   <p class="product-card__price">
     {% if on_sale %}
       <span class="visually-hidden">{{ 'product.sale_price' | t }}</span>

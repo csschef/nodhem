@@ -1,0 +1,534 @@
+{% liquid
+  assign reviews = product.metafields.custom.reviews.value
+  assign review_count = 0
+  assign rating_sum = 0
+  for review in reviews
+    assign review_count = review_count | plus: 1
+    assign rating_sum = rating_sum | plus: review.rating.value.rating
+  endfor
+
+  if review_count > 0
+    assign average = rating_sum | times: 1.0 | divided_by: review_count | round: 1
+    assign average_text = average | append: '' | replace: '.', ','
+    assign average_label = 'reviews.average_label' | t: rating: average_text
+  endif
+
+  if customer
+    assign author_name = customer.first_name | default: 'Kund'
+    if customer.first_name != blank and customer.last_name != blank
+      assign initial = customer.last_name | slice: 0 | upcase
+      assign author_name = author_name | append: ' ' | append: initial | append: '.'
+    endif
+  endif
+
+  assign form_id = 'ReviewForm-' | append: section.id
+%}
+
+<div class="section product-reviews" id="reviews">
+  <div class="section__header">
+    <h2>{{ 'reviews.title' | t }}</h2>
+  </div>
+
+  <div class="product-reviews__layout">
+    <div class="product-reviews__summary">
+      {% if review_count > 0 %}
+        <p class="product-reviews__average">
+          {{ average_text }}
+          {% render 'stars', rating: average, label: average_label %}
+        </p>
+        <p class="product-reviews__based-on">{{ 'reviews.based_on' | t: count: review_count }}</p>
+
+        <ul class="product-reviews__bars">
+          {% for stars in (1..5) reversed %}
+            {% liquid
+              assign star_count = 0
+              for review in reviews
+                assign review_rating = review.rating.value.rating | round
+                if review_rating == stars
+                  assign star_count = star_count | plus: 1
+                endif
+              endfor
+              assign share = star_count | times: 100 | divided_by: review_count
+            %}
+            <li class="product-reviews__bar">
+              <span>{{ 'reviews.stars' | t: count: stars }}</span>
+              <span class="product-reviews__track" aria-hidden="true">
+                <span class="product-reviews__fill" style="--share: {{ share }}"></span>
+              </span>
+              <span class="product-reviews__bar-count">{{ star_count }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="product-reviews__empty">{{ 'reviews.empty' | t }}</p>
+      {% endif %}
+    </div>
+
+    <div class="product-reviews__main">
+      {% if customer %}
+        <details class="product-reviews__write">
+          <summary class="button button--secondary">{{ 'reviews.write' | t }}</summary>
+
+          <form
+            class="review-form"
+            id="{{ form_id }}"
+            data-endpoint="/apps/nodhem/reviews"
+            data-product-id="{{ product.id }}"
+            data-success="{{ 'reviews.form.success' | t | escape }}"
+            data-already-reviewed="{{ 'reviews.form.already_reviewed' | t | escape }}"
+            data-login-required="{{ 'reviews.form.login_required' | t | escape }}"
+            data-failed="{{ 'reviews.form.failed' | t | escape }}"
+            novalidate
+          >
+            <fieldset class="review-form__field">
+              <legend class="review-form__label">{{ 'reviews.form.rating' | t }}</legend>
+              <div class="rating-input">
+                {% for stars in (1..5) %}
+                  <input
+                    class="visually-hidden"
+                    type="radio"
+                    name="rating"
+                    id="{{ form_id }}-rating-{{ stars }}"
+                    value="{{ stars }}"
+                    aria-describedby="{{ form_id }}-rating-error"
+                  >
+                  <label for="{{ form_id }}-rating-{{ stars }}">
+                    <span class="visually-hidden">{{ 'reviews.stars' | t: count: stars }}</span>
+                    {{ 'icon-star.svg' | inline_asset_content }}
+                  </label>
+                {% endfor %}
+              </div>
+              <p class="review-form__error" id="{{ form_id }}-rating-error" data-error-for="rating">
+                {{ 'reviews.form.rating_required' | t }}
+              </p>
+            </fieldset>
+
+            <div class="review-form__field">
+              <label class="review-form__label" for="{{ form_id }}-title">{{ 'reviews.form.title' | t }}</label>
+              <input
+                class="review-form__input"
+                type="text"
+                name="title"
+                id="{{ form_id }}-title"
+                maxlength="80"
+                aria-describedby="{{ form_id }}-title-error"
+              >
+              <p class="review-form__error" id="{{ form_id }}-title-error" data-error-for="title">
+                {{ 'reviews.form.title_required' | t }}
+              </p>
+            </div>
+
+            <div class="review-form__field">
+              <label class="review-form__label" for="{{ form_id }}-text">{{ 'reviews.form.text' | t }}</label>
+              <textarea
+                class="review-form__input"
+                name="text"
+                id="{{ form_id }}-text"
+                rows="5"
+                maxlength="2000"
+                aria-describedby="{{ form_id }}-text-error"
+              ></textarea>
+              <p class="review-form__error" id="{{ form_id }}-text-error" data-error-for="text">
+                {{ 'reviews.form.text_required' | t }}
+              </p>
+            </div>
+
+            <p class="review-form__hint">{{ 'reviews.form.shown_as' | t: name: author_name }}</p>
+            <button class="button" type="submit">{{ 'reviews.form.submit' | t }}</button>
+            <p class="review-form__status" role="status"></p>
+          </form>
+        </details>
+      {% else %}
+        <a class="button button--secondary product-reviews__login" href="{{ routes.account_login_url }}">
+          {{- 'reviews.login_to_write' | t -}}
+        </a>
+      {% endif %}
+
+      {% if review_count > 0 %}
+        <ul class="product-reviews__list">
+          {% for review in reviews %}
+            {% assign review_label = 'reviews.average_label' | t: rating: review.rating.value.rating %}
+            <li>
+              <article class="review">
+                <div class="review__header">
+                  {% render 'stars', rating: review.rating.value.rating, label: review_label %}
+                  <h3 class="review__title">{{ review.title.value }}</h3>
+                </div>
+                <p class="review__meta">
+                  <span>{{ review.author.value }}</span>
+                  {% if review.submitted_at.value %}
+                    <time datetime="{{ review.submitted_at.value | date: '%Y-%m-%d' }}">
+                      {{- review.submitted_at.value | date: '%Y-%m-%d' -}}
+                    </time>
+                  {% endif %}
+                  {% if review.verified.value %}
+                    <span class="review__verified">
+                      {{- 'icon-check.svg' | inline_asset_content -}}
+                      {{- 'reviews.verified' | t -}}
+                    </span>
+                  {% endif %}
+                </p>
+                <p class="review__body">{{ review.body.value | escape | newline_to_br }}</p>
+              </article>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if section.settings.note != blank %}
+        <p class="product-reviews__note">{{ section.settings.note }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .product-reviews__layout {
+    display: grid;
+    grid-template-columns: var(--review-summary-width) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .product-reviews__average {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+  }
+
+  .product-reviews__average .stars {
+    --stars-size: var(--star-size-lg);
+  }
+
+  .product-reviews__based-on,
+  .product-reviews__empty {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .product-reviews__bars {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: var(--space-2) var(--space-3);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-sm);
+  }
+
+  .product-reviews__bar {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .product-reviews__track {
+    height: var(--rating-bar-height);
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-border);
+  }
+
+  .product-reviews__fill {
+    display: block;
+    width: calc(var(--share) * 1%);
+    height: 100%;
+    background-color: var(--color-rating);
+  }
+
+  .product-reviews__bar-count {
+    color: var(--color-text-muted);
+    text-align: end;
+  }
+
+  .product-reviews__main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .product-reviews__write {
+    width: 100%;
+  }
+
+  .product-reviews__write > summary {
+    list-style: none;
+  }
+
+  .product-reviews__write > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .product-reviews__write[open] > summary {
+    margin-bottom: var(--space-5);
+  }
+
+  .review-form {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--text-width);
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .review-form__field {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .review-form__label {
+    padding: 0;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .review-form__input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+    resize: vertical;
+  }
+
+  .review-form__input:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 0;
+    border-color: var(--color-accent);
+  }
+
+  .review-form__input[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  .review-form__error {
+    visibility: hidden;
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+  }
+
+  .review-form__error.is-visible {
+    visibility: visible;
+  }
+
+  .review-form__hint,
+  .review-form__status {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .review-form .button {
+    justify-self: start;
+    margin-top: var(--space-2);
+  }
+
+  .review-form__status:empty {
+    display: none;
+  }
+
+  .review-form__success {
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .rating-input {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  :where(.rating-input label) {
+    display: inline-flex;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--color-border);
+    cursor: pointer;
+  }
+
+  .rating-input svg {
+    width: var(--star-input-size);
+    height: var(--star-input-size);
+  }
+
+  .rating-input :where(label:has(~ input:checked), input:checked + label) {
+    color: var(--color-rating);
+  }
+
+  .rating-input:hover label {
+    color: var(--color-border);
+  }
+
+  .rating-input:hover :is(label:hover, label:has(~ label:hover)) {
+    color: var(--color-rating);
+  }
+
+  .rating-input input:focus-visible + label {
+    outline: var(--focus-ring);
+    outline-offset: 0;
+  }
+
+  .product-reviews__list {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .review__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .review__title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .review__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .review__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-success);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .review__verified svg {
+    width: var(--font-size-md);
+    height: var(--font-size-md);
+  }
+
+  .review__body {
+    max-width: var(--text-width);
+  }
+
+  .product-reviews__note {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  @media (max-width: 749px) {
+    .product-reviews__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('input', (event) => {
+    const form = event.target.closest('.review-form');
+    if (!form || !event.target.name) return;
+    form.querySelector(`[data-error-for="${event.target.name}"]`)?.classList.remove('is-visible');
+    form.querySelectorAll(`[name="${event.target.name}"]`).forEach((field) => field.removeAttribute('aria-invalid'));
+  });
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target.closest('.review-form');
+    if (!form) return;
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const review = {
+      productId: form.dataset.productId,
+      rating: Number(data.get('rating')),
+      title: String(data.get('title') ?? '').trim(),
+      text: String(data.get('text') ?? '').trim(),
+    };
+
+    const missing = ['rating', 'title', 'text'].filter((name) => !review[name]);
+    for (const name of ['rating', 'title', 'text']) {
+      const isMissing = missing.includes(name);
+      form.querySelector(`[data-error-for="${name}"]`).classList.toggle('is-visible', isMissing);
+      form.querySelectorAll(`[name="${name}"]`).forEach((field) => {
+        if (isMissing) field.setAttribute('aria-invalid', 'true');
+        else field.removeAttribute('aria-invalid');
+      });
+    }
+    if (missing.length) {
+      form.querySelector(`[name="${missing[0]}"]`).focus();
+      return;
+    }
+
+    const button = form.querySelector('[type="submit"]');
+    const status = form.querySelector('.review-form__status');
+    const messages = {
+      already_reviewed: form.dataset.alreadyReviewed,
+      login_required: form.dataset.loginRequired,
+    };
+    button.disabled = true;
+    status.textContent = '';
+
+    try {
+      const response = await fetch(form.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(review),
+      });
+
+      if (response.ok) {
+        const success = document.createElement('p');
+        success.className = 'review-form__success';
+        success.setAttribute('role', 'status');
+        success.textContent = form.dataset.success;
+        form.replaceWith(success);
+        return;
+      }
+
+      const { error } = await response.json().catch(() => ({}));
+      status.textContent = messages[error] ?? form.dataset.failed;
+    } catch {
+      status.textContent = form.dataset.failed;
+    }
+
+    button.disabled = false;
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:general.product_reviews",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "t:labels.note",
+      "default": "Recensionerna i Nodhem är påhittade, precis som produkterna."
+    }
+  ],
+  "enabled_on": {
+    "templates": ["product"]
+  }
+}
+{% endschema %}

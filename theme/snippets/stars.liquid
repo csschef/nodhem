@@ -1,0 +1,29 @@
+{% doc %}
+  Fem stjärnor fyllda efter ett betyg mellan 0 och 5.
+
+  @param {number} rating - Betyget, gärna med en decimal
+  @param {string} [label] - Text för skärmläsare, annars döljs stjärnorna för dem
+{% enddoc %}
+
+<span
+  class="stars"
+  style="--rating: {{ rating }}"
+  {% if label %}
+    role="img" aria-label="{{ label | escape }}"
+  {% else %}
+    aria-hidden="true"
+  {% endif %}
+></span>
+
+{% stylesheet %}
+  .stars {
+    --stars-size: var(--star-size);
+
+    display: inline-block;
+    flex-shrink: 0;
+    width: calc(var(--stars-size) * 5);
+    height: var(--stars-size);
+    background: linear-gradient(90deg, var(--color-rating) calc(var(--rating) * 20%), var(--color-border) 0);
+    mask: var(--star-mask) left center / var(--stars-size) var(--stars-size) repeat-x;
+  }
+{% endstylesheet %}

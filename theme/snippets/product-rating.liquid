@@ -1,0 +1,66 @@
+{% doc %}
+  Snittbetyg med stjärnor och antal recensioner. Visas bara när produkten har godkända recensioner.
+
+  @param {product} product - Produkten
+  @param {boolean} [link] - Länka till recensionerna längre ner på produktsidan
+{% enddoc %}
+
+{% liquid
+  assign review_count = 0
+  assign rating_sum = 0
+  for review in product.metafields.custom.reviews.value
+    assign review_count = review_count | plus: 1
+    assign rating_sum = rating_sum | plus: review.rating.value.rating
+  endfor
+%}
+
+{% if review_count > 0 %}
+  {% liquid
+    assign average = rating_sum | times: 1.0 | divided_by: review_count | round: 1
+    assign average_text = average | append: '' | replace: '.', ','
+    assign label = 'reviews.average_label' | t: rating: average_text
+  %}
+
+  {% capture rating_content %}
+    {% render 'stars', rating: average, label: label %}
+    <span class="product-rating__value" aria-hidden="true">{{ average_text }}</span>
+    <span class="product-rating__count">
+      <span aria-hidden="true">({{ review_count }})</span>
+      <span class="visually-hidden">{{ 'reviews.count' | t: count: review_count }}</span>
+    </span>
+  {% endcapture %}
+
+  {% if link %}
+    <a class="product-rating product-rating--link" href="#reviews">{{ rating_content }}</a>
+  {% else %}
+    <div class="product-rating">{{ rating_content }}</div>
+  {% endif %}
+{% endif %}
+
+{% stylesheet %}
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+  }
+
+  .product-rating__value {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .product-rating__count {
+    color: var(--color-text-muted);
+  }
+
+  .product-rating--link {
+    width: fit-content;
+    text-decoration: none;
+  }
+
+  .product-rating--link:hover .product-rating__count {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+{% endstylesheet %}

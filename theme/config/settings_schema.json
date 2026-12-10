@@ -119,6 +119,12 @@
         "id": "error_color",
         "default": "#B42318",
         "label": "t:labels.error"
+      },
+      {
+        "type": "color",
+        "id": "rating_color",
+        "default": "#D97706",
+        "label": "t:labels.rating"
       }
     ]
   },

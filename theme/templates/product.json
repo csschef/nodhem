@@ -23,6 +23,12 @@
         "low_stock_threshold": 5
       }
     },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "note": "Recensionerna i Nodhem är påhittade, precis som produkterna."
+      }
+    },
     "related": {
       "type": "related-products",
       "settings": {
@@ -30,5 +36,5 @@
       }
     }
   },
-  "order": ["main", "related"]
+  "order": ["main", "reviews", "related"]
 }

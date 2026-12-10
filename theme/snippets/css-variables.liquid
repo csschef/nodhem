@@ -46,6 +46,12 @@
 
     --icon-size: 1.5rem;
     --logo-mark-size: 1.75rem;
+    --star-size: 1rem;
+    --star-size-lg: 1.5rem;
+    --star-input-size: 2rem;
+    --star-mask: url({{ 'icon-star.svg' | asset_url }});
+    --rating-bar-height: 0.5rem;
+    --review-summary-width: 18rem;
     --icon-stroke-width: 1.5;
     --drawer-width: min(85vw, 22rem);
     --search-width: 36rem;
@@ -81,6 +87,7 @@
     --color-on-sale: {% if sale_brightness > 150 %}{{ settings.text_color }}{% else %}#FFFFFF{% endif %};
     --color-success: {{ settings.success_color }};
     --color-error: {{ settings.error_color }};
+    --color-rating: {{ settings.rating_color }};
 
     --shadow-sm: 0 1px 2px {{ settings.text_color | color_modify: 'alpha', 0.06 }};
     --shadow-md: 0 4px 12px {{ settings.text_color | color_modify: 'alpha', 0.08 }};
