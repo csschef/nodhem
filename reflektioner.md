@@ -85,3 +85,7 @@ Repot är uppdelat efter var delarna körs i stället för i frontend och backen
 ### Flera koder i kassan
 
 Eftersom varje orderrad får en egen kod kan en kund ha flera koder samtidigt. Därför skapas koderna så att de går att kombinera med varandra och med andra rabatter. Annars hade kunden bara kunnat använda en kod per köp och blivit besviken i kassan. Koderna gäller hela ordern och inte bara samma produkt, så kunden kan använda dem på vad som helst i butiken. Shopify tillåter högst fem rabattkoder per order, men det räcker gott.
+
+### Skelettet först
+
+Innan jag byggde något av prisskyddet satte jag upp ett minimalt skelett som gick hela vägen: en Express-route, en React-sida som anropar den och en deploy till Vercel. Hur Express och Vite samsas i samma Vercel-projekt stod inte i dokumentationen, och det visade sig mycket riktigt inte fungera på första försöket. Vercel servade inte React-sidan när projektet kördes som Express. Lösningen blev att låta Vercel bygga projektet som en Vite-sida och köra Express som en funktion under `/api`. Dessutom fick jag gå tillbaka från TypeScript 7 till 6, eftersom Vercel inte klarade den nya versionen än. Det var mycket lättare att lösa medan projektet bara bestod av några filer.
