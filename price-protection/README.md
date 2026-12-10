@@ -1,0 +1,103 @@
+# Price protection
+
+When the store lowers prices, customers who bought the product in the last 14 days get the difference back as a personal discount code. The admin picks products and a price change in a batch, previews what it will cost, and confirms. The rest happens automatically.
+
+## How it works
+
+1. The admin logs in, selects products and chooses an adjustment: a percentage, an amount or a fixed price.
+2. A preview shows old and new prices, how many customers are affected and the total cost.
+3. On confirm, the server updates the prices through the Shopify Admin API.
+4. It finds orders from the last 14 days containing those products and calculates the difference per order line.
+5. Each order line gets its own discount code, locked to that customer, valid once and only from 21 days after the purchase.
+6. The customer is notified by email and can see the code on their account.
+7. If the product is returned, a Shopify webhook disables the code.
+
+Every step is written to a log that the admin can read on its own page.
+
+## Rules
+
+- One code per order line, so a partial return only removes that product's code.
+- Codes are valid from 21 days after purchase, which gives a return time to arrive first.
+- If the same product is lowered twice, the customer only gets the difference against what has already been compensated.
+- Codes are order discounts that combine with each other and with other discounts, so a customer with several codes can use them on the same order. Shopify allows up to five discount codes per order.
+
+## Stack
+
+- Express server and Vite + React admin page, deployed together on Vercel
+- Postgres on Neon
+- Shopify Admin GraphQL API and webhooks
+- Resend for email
+
+## Data model
+
+```mermaid
+erDiagram
+  batches ||--o{ price_changes : contains
+  price_changes ||--o{ protections : creates
+  batches |o--o{ log_entries : "logged as"
+  protections |o--o{ log_entries : "logged as"
+
+  batches {
+    bigint id PK
+    text adjustment_type
+    numeric adjustment_value
+    integer product_count
+    text status
+    timestamptz created_at
+    timestamptz finished_at
+  }
+
+  price_changes {
+    bigint id PK
+    bigint batch_id FK
+    text product_id
+    text variant_id
+    numeric old_price
+    numeric new_price
+    timestamptz created_at
+  }
+
+  protections {
+    bigint id PK
+    bigint price_change_id FK
+    text order_id
+    text order_name
+    text line_item_id
+    text customer_id
+    integer quantity
+    numeric paid_price
+    numeric amount
+    text discount_id
+    text discount_code
+    timestamptz valid_from
+    text status
+    timestamptz email_sent_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  log_entries {
+    bigint id PK
+    text type
+    text message
+    bigint batch_id FK
+    bigint protection_id FK
+    jsonb data
+    timestamptz created_at
+  }
+
+  login_attempts {
+    bigint id PK
+    text ip_hash
+    boolean succeeded
+    timestamptz created_at
+  }
+```
+
+## Privacy
+
+The database stores no names or email addresses, only Shopify ids, amounts and dates. The email address is fetched from Shopify when the email is sent, and the log shows order numbers instead of names. Login attempts store a hash of the IP address, never the address itself. Protections that are no longer needed are deleted after twelve months.
+
+## Database setup
+
+Create a Postgres database and run [db/schema.sql](db/schema.sql) against it. The connection string goes in `DATABASE_URL` in the `.env` file at the repository root.

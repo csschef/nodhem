@@ -81,3 +81,7 @@ Jag sparar bara det som behövs. Databasen har inga namn eller mejladresser, bar
 ### Mappstruktur
 
 Repot är uppdelat efter var delarna körs i stället för i frontend och backend. Temat i `theme/` laddas upp till Shopify, och allt som hör till prisskyddet ligger i `price-protection/` och deployas som ett projekt på Vercel. Adminsidan och servern måste ligga på samma adress för att den säkra cookien ska fungera, så de hör ihop i samma mapp.
+
+### Flera koder i kassan
+
+Eftersom varje orderrad får en egen kod kan en kund ha flera koder samtidigt. Därför skapas koderna så att de går att kombinera med varandra och med andra rabatter. Annars hade kunden bara kunnat använda en kod per köp och blivit besviken i kassan. Koderna gäller hela ordern och inte bara samma produkt, så kunden kan använda dem på vad som helst i butiken. Shopify tillåter högst fem rabattkoder per order, men det räcker gott.
