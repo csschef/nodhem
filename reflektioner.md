@@ -67,3 +67,17 @@ Servern och adminsidan läggs på Vercel. Jag har deployat där förut, gratisni
 ### Hur kunden får koden
 
 Kunden får rabattkoden både i ett mejl genom Resend och på sitt konto i butiken. Mejlet är det som jag vet når kunden, och på kontot finns koden kvar även om mejlet försvinner i inkorgen vilket är en risk om jag inte har en verifierad domän med SPF, DKIM och DMARC. Eftersom jag inte har en egen domän kommer dessutom Resend mejlet endast till min inkorg. Men det räcker för testsyfte.
+
+### Inloggning
+
+Adminsidan skyddas med ett eget lösenord i stället för en färdig tjänst som Clerk, eftersom butiken bara har en administratör. Lösenordet skickas bara över HTTPS och sparas som en hash, så det står aldrig i klartext någonstans. Inloggningen ger en signerad cookie som JavaScript inte kan läsa och som bara skickas från den egna sidan. Efter några felaktiga försök spärras inloggningen en stund, så att ingen kan gissa sig fram.
+
+### Loggen och personuppgifter
+
+Loggen ligger bakom samma inloggning som adminsidan, eftersom den handlar om kunders köp och kunduppgifter aldrig ska visas för någon obehörig.
+
+Jag sparar bara det som behövs. Databasen har inga namn eller mejladresser, bara Shopifys id:n för kund, order och produkt tillsammans med belopp och datum. Mejladressen hämtas från Shopify först när mejlet ska skickas, och loggen visar ordernummer i stället för namn. Skydd som inte längre behövs raderas efter tolv månader. Skulle databasen läcka finns det inget där som pekar ut en person utan tillgång till Shopify.
+
+### Mappstruktur
+
+Repot är uppdelat efter var delarna körs i stället för i frontend och backend. Temat i `theme/` laddas upp till Shopify, och allt som hör till prisskyddet ligger i `price-protection/` och deployas som ett projekt på Vercel. Adminsidan och servern måste ligga på samma adress för att den säkra cookien ska fungera, så de hör ihop i samma mapp.
