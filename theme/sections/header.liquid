@@ -45,6 +45,7 @@
       {% if section.settings.logo %}
         {{ section.settings.logo | image_url: width: 480 | image_tag: alt: shop.name, style: logo_style }}
       {% else %}
+        {{ 'logo-mark.svg' | inline_asset_content }}
         {{ shop.name }}
       {% endif %}
     </a>
@@ -127,6 +128,9 @@
 
   .header__logo {
     grid-area: logo;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
     line-height: var(--line-height-tight);
@@ -136,6 +140,11 @@
 
   .header__logo img {
     width: var(--logo-width);
+  }
+
+  .header__logo .logo-mark {
+    width: auto;
+    height: var(--logo-mark-size);
   }
 
   .header__icon {
@@ -154,7 +163,7 @@
     color: var(--color-accent);
   }
 
-  .header svg {
+  .header svg:not(.logo-mark) {
     stroke-width: var(--icon-stroke-width);
   }
 

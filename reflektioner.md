@@ -89,3 +89,7 @@ Eftersom varje orderrad får en egen kod kan en kund ha flera koder samtidigt. D
 ### Skelettet först
 
 Innan jag byggde något av prisskyddet satte jag upp ett minimalt skelett som gick hela vägen: en Express-route, en React-sida som anropar den och en deploy till Vercel. Hur Express och Vite samsas i samma Vercel-projekt stod inte i dokumentationen, och det visade sig mycket riktigt inte fungera på första försöket. Vercel servade inte React-sidan när projektet kördes som Express. Lösningen blev att låta Vercel bygga projektet som en Vite-sida och köra Express som en funktion under `/api`. Dessutom fick jag gå tillbaka från TypeScript 7 till 6, eftersom Vercel inte klarade den nya versionen än. Det var mycket lättare att lösa medan projektet bara bestod av några filer.
+
+### Logga och favicon
+
+Loggan är ett hus som består av noder och streck, alltså nod och hem som i namnet. Först provade jag ett N av noder, men huset var enklare och säger direkt att butiken handlar om hemmet. Märket är ritat som SVG och ligger direkt i headern, där det tar textfärgen från temat i stället för en egen färg. Faviconen är en förenklad version på mörk bakgrund, eftersom mellanrummen mellan noderna och strecken försvinner i 16 pixlar. Butiksägaren kan byta faviconen i temaredigeraren utan att röra koden.

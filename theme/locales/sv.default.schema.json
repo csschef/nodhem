@@ -17,6 +17,7 @@
     "custom_section": "Egen sektion",
     "feature": "Fördel",
     "featured_collection": "Utvalda produkter",
+    "favicon": "Favicon",
     "features": "Fördelar",
     "fonts": "Typsnitt",
     "footer": "Sidfot",
@@ -41,6 +42,9 @@
     "theme": "Tema",
     "typography": "Typografi"
   },
+  "info": {
+    "favicon": "Lämna tomt för att använda Nodhems husikon. En egen bild bör vara kvadratisk och minst 180 × 180 px."
+  },
   "labels": {
     "accent": "Accentfärg (knappar och länkar)",
     "alignment": "Justering",
@@ -50,6 +54,7 @@
     "button_link": "Knapplänk",
     "corner_radius": "Hörnradie",
     "error": "Fel",
+    "favicon": "Egen favicon",
     "grid_gap": "Avstånd i rutnätet",
     "grid_item_width": "Bredd på rutorna",
     "heading": "Rubrik",
