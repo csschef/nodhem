@@ -1,0 +1,338 @@
+[
+  {
+    "handle": "led-styrning-rgbw-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Johan K.", "date": "2026-11-18", "verified": true, "text": "Styr LED-listen under köksluckorna. Parades direkt med Zigbee2MQTT och den rena vita tonen är mycket bättre än att blanda RGB." },
+      { "rating": 4, "author": "Malin K.", "date": "2026-09-02", "verified": true, "text": "Fungerar bra, men skruvplintarna är små. Ta god tid på dig när du kopplar in slingan." },
+      { "rating": 5, "author": "Niklas W.", "date": "2026-07-14", "verified": false, "text": "Kör 24 V med nästan fyra meter slinga och den blir inte ens varm. Bra pris för fyra kanaler." }
+    ]
+  },
+  {
+    "handle": "downlight-rgbw-infalld-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Sara B.", "date": "2026-11-30", "verified": true, "text": "Bytte alla sex spotar i badrummet. Passade precis i de gamla hålen och det varma vita ljuset är riktigt behagligt på kvällen." },
+      { "rating": 4, "author": "Henrik F.", "date": "2026-10-11", "verified": true, "text": "Fint ljus och lätt att montera. Lite för kallt i den kallaste vita tonen för min smak, men det är ju bara att välja något annat." },
+      { "rating": 3, "author": "Petra J.", "date": "2026-08-05", "verified": false, "text": "Ljuset är bra men en av spotarna tappar kontakten med hubben ibland. Fungerade bättre när jag satte en smart plugg närmare som router." },
+      { "rating": 5, "author": "Mikael P.", "date": "2026-06-21", "verified": true, "text": "Fjärde gången jag köper. Dimrar mjukt ända ner till nästan noll utan flimmer." }
+    ]
+  },
+  {
+    "handle": "led-slinga-rgb-5-m-wi-fi",
+    "reviews": [
+      { "rating": 4, "author": "Emma W.", "date": "2026-12-01", "verified": true, "text": "Satt upp den bakom tv:n på tio minuter. Appen är enkel och slingan behöver ingen hubb. Tejpen kunde ha varit starkare." },
+      { "rating": 5, "author": "Oskar J.", "date": "2026-11-09", "verified": true, "text": "Klippte den till tre meter för bokhyllan och det fungerade precis som det står. Snygg effekt för pengarna." },
+      { "rating": 2, "author": "Camilla Å.", "date": "2026-09-27", "verified": true, "text": "Tejpen släppte efter några veckor ovanför fönstret där det blir varmt. Fick sätta upp den med clips i stället." },
+      { "rating": 5, "author": "Lina M.", "date": "2026-08-16", "verified": false, "text": "Barnen älskar att välja färg själva. Schemat som tänder den när det mörknar fungerar fint." },
+      { "rating": 4, "author": "Fredrik H.", "date": "2026-06-30", "verified": true, "text": "Bra ljusstyrka och jämna färger. Nätadaptern är lite stor, men det är en detalj." }
+    ]
+  },
+  {
+    "handle": "taklampa-rgbw-30-cm-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Karin H.", "date": "2026-11-22", "verified": true, "text": "Ger ett jämnt ljus i hela hallen. Ser enkel och snygg ut även när den är släckt." },
+      { "rating": 4, "author": "Daniel Ö.", "date": "2026-10-03", "verified": true, "text": "Starkt och bra arbetsljus i tvättstugan. Hade gärna sett en större modell också." },
+      { "rating": 5, "author": "Ida V.", "date": "2026-07-25", "verified": false, "text": "Sitter i barnrummet. Vitt ljus när läxorna görs och en svag orange ton som nattlampa. Perfekt." }
+    ]
+  },
+  {
+    "handle": "filamentlampa-e27-dimbar-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Hanna D.", "date": "2026-12-04", "verified": true, "text": "Äntligen en smart lampa som ser ut som en vanlig glödlampa. Det varma ljuset gör sig fint i fönsterlampan." },
+      { "rating": 5, "author": "Peter A.", "date": "2026-10-19", "verified": true, "text": "Dimrar ner till ett riktigt mysigt sken utan att surra. Har köpt fem till." },
+      { "rating": 4, "author": "Jenny O.", "date": "2026-08-28", "verified": false, "text": "Snygg och prisvärd. Blir lite svagare än jag trodde på full styrka, men räcker gott i en läslampa." }
+    ]
+  },
+  {
+    "handle": "smart-lampa-e27-rgbw-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Erik N.", "date": "2026-11-27", "verified": true, "text": "Min första smarta lampa och det var enklare än jag trodde. Parade med hubben och hade ett väckningsschema igång samma kväll." },
+      { "rating": 4, "author": "Linnea A.", "date": "2026-10-24", "verified": true, "text": "Fina färger och bra vitt ljus. Den kallaste tonen är riktigt kall, så jag kör mest på 3000 K." },
+      { "rating": 5, "author": "Tobias E.", "date": "2026-09-13", "verified": true, "text": "Fungerar också som router i Zigbee-nätet, så sensorerna längre bort fick bättre kontakt." },
+      { "rating": 3, "author": "Maria S.", "date": "2026-07-08", "verified": false, "text": "Bra lampa, men den tänds på full styrka efter strömavbrott. Gick att ändra i inställningarna när jag väl hittade det." }
+    ]
+  },
+  {
+    "handle": "tradgardsspot-rgb-wi-fi",
+    "reviews": [
+      { "rating": 4, "author": "Fredrik H.", "date": "2026-10-28", "verified": true, "text": "Lyser upp björken på tomten med ett varmt ljus. Har klarat flera regniga veckor utan problem." },
+      { "rating": 5, "author": "Sofia R.", "date": "2026-09-06", "verified": true, "text": "Satte två mot fasaden och de tänds automatiskt i skymningen. Grannarna har frågat var jag köpt dem." },
+      { "rating": 3, "author": "Magnus L.", "date": "2026-07-19", "verified": false, "text": "Ljuset är bra men wifi-signalen räcker knappt ut till rabatten. Fick sätta en förstärkare i förrådet." }
+    ]
+  },
+  {
+    "handle": "temperatur-och-fuktsensor-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Andreas B.", "date": "2026-12-06", "verified": true, "text": "Har en i varje rum och styr avfuktaren i källaren efter den. Värdena stämmer bra med min referenstermometer." },
+      { "rating": 5, "author": "Elin T.", "date": "2026-11-15", "verified": true, "text": "Liten och diskret. Rapporterar ofta och batteriet ser ut att hålla länge." },
+      { "rating": 4, "author": "Simon C.", "date": "2026-09-21", "verified": false, "text": "Bra sensor, men tejpen på baksidan släppte på en kall vägg i garaget. Skruvade fast den i stället." },
+      { "rating": 5, "author": "Jonas G.", "date": "2026-08-10", "verified": true, "text": "Använder den för att få en notis när luftfuktigheten i badrummet är hög och fläkten ska gå längre. Fungerar klockrent." },
+      { "rating": 4, "author": "Lisa N.", "date": "2026-06-12", "verified": true, "text": "Prisvärd och enkel att para ihop. Hade gärna haft en display, men det finns ju en annan modell för det." }
+    ]
+  },
+  {
+    "handle": "rorelsesensor-for-tak-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Kristoffer M.", "date": "2026-11-11", "verified": true, "text": "Sitter mitt i taket i tvättstugan och ser hela rummet. Lampan tänds innan jag ens har kommit in." },
+      { "rating": 4, "author": "Frida E.", "date": "2026-09-30", "verified": true, "text": "Bra räckvidd och ljussensorn gör att lampan inte tänds i onödan på dagen. Lite för lång fördröjning innan den rapporterar tomt rum." },
+      { "rating": 5, "author": "Viktor S.", "date": "2026-07-03", "verified": false, "text": "Monterade den i garaget. Har inte missat en enda gång på flera månader." }
+    ]
+  },
+  {
+    "handle": "termometer-med-display-bluetooth",
+    "reviews": [
+      { "rating": 5, "author": "Pelle", "date": "2026-11-25", "verified": true, "text": "Tydlig skärm som syns från hela köket och drar nästan ingen ström. Bra pris." },
+      { "rating": 4, "author": "Emma W.", "date": "2026-10-07", "verified": true, "text": "Fungerar bra mot appen när man är hemma. Vill man se värdena på distans behövs en hubb med Bluetooth." },
+      { "rating": 5, "author": "Mikael P.", "date": "2026-08-22", "verified": false, "text": "Flashade den med egen programvara och nu skickar den till Home Assistant via en ESP32. Mycket termometer för pengarna." }
+    ]
+  },
+  {
+    "handle": "brandvarnare-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Karin H.", "date": "2026-12-02", "verified": true, "text": "Larmet kom i mobilen när det osade från spisen och jag satt på jobbet. Bara den känslan är värd priset." },
+      { "rating": 5, "author": "Johan K.", "date": "2026-10-15", "verified": true, "text": "Satte upp tre stycken och lät alla larma samtidigt via en automation. Högt och tydligt larm." },
+      { "rating": 4, "author": "Hanna D.", "date": "2026-08-01", "verified": false, "text": "Bra varnare, men självtestet piper lite väl högt mitt på dagen. Gick att flytta till en annan tid." }
+    ]
+  },
+  {
+    "handle": "rorelsesensor-for-vagg-zigbee",
+    "reviews": [
+      { "rating": 4, "author": "Daniel Ö.", "date": "2026-11-05", "verified": true, "text": "Sitter i hörnet i hallen och tänder belysningen när man kommer hem. Fästet går att vinkla, vilket hjälpte mycket." },
+      { "rating": 5, "author": "Linnea A.", "date": "2026-09-18", "verified": true, "text": "Täcker hela trappan. Svarar snabbt och har inte gett några falsklarm." },
+      { "rating": 4, "author": "Oskar J.", "date": "2026-07-29", "verified": true, "text": "Bra sensor. Katten löser ut den ibland, så jag har sänkt känsligheten i appen." }
+    ]
+  },
+  {
+    "handle": "dorr-och-fonstersensor-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Sara B.", "date": "2026-11-20", "verified": true, "text": "Värmen i sovrummet stängs av när jag vädrar. Enkel automation som faktiskt sparar el." },
+      { "rating": 5, "author": "Tobias E.", "date": "2026-10-09", "verified": true, "text": "Liten och snygg på dörrkarmen. Har sex stycken och ingen har tappat kontakten." },
+      { "rating": 4, "author": "Petra J.", "date": "2026-08-19", "verified": false, "text": "Fungerar fint på ytterdörren. Magneten behöver sitta ganska nära, så kolla glappet innan du tejpar." },
+      { "rating": 5, "author": "Andreas B.", "date": "2026-06-25", "verified": true, "text": "Får en påminnelse om att frysboxen i garaget står öppen. Har redan räddat en del mat." }
+    ]
+  },
+  {
+    "handle": "vattenlackagesensor-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Magnus L.", "date": "2026-11-13", "verified": true, "text": "Larmade när slangen till diskmaskinen började läcka. Upptäckte det innan något hann bli förstört." },
+      { "rating": 5, "author": "Jenny O.", "date": "2026-09-09", "verified": true, "text": "Ligger under tvättmaskinen och varmvattenberedaren. Billig försäkring." },
+      { "rating": 4, "author": "Erik N.", "date": "2026-07-17", "verified": false, "text": "Bra och tydligt larm. Önskar att den hade en längre kabel till givaren så att den kan ligga längst in under bänken." }
+    ]
+  },
+  {
+    "handle": "inomhuskamera-2k-pan-och-tilt",
+    "reviews": [
+      { "rating": 4, "author": "Ida V.", "date": "2026-12-03", "verified": true, "text": "Skarp bild och den följer hunden runt i vardagsrummet. Bra med inspelning på minneskort utan abonnemang." },
+      { "rating": 5, "author": "Henrik F.", "date": "2026-10-26", "verified": true, "text": "Använder den som babyvakt. Mörkerseendet är riktigt bra och tvåvägsljudet fungerar." },
+      { "rating": 3, "author": "Camilla Å.", "date": "2026-08-30", "verified": true, "text": "Bra bild, men appen tar några sekunder att visa liveläget. Rörelseföljningen låter lite när den vrider sig." },
+      { "rating": 5, "author": "Simon C.", "date": "2026-07-11", "verified": false, "text": "Fick in den i Home Assistant via RTSP utan problem. Mycket kamera för pengarna." }
+    ]
+  },
+  {
+    "handle": "utomhuskamera-ptz-4-mp",
+    "reviews": [
+      { "rating": 5, "author": "Kristoffer M.", "date": "2026-11-08", "verified": true, "text": "Täcker hela uppfarten och baksidan från ett hörn. Färgbilden på natten är imponerande." },
+      { "rating": 4, "author": "Lisa N.", "date": "2026-09-24", "verified": true, "text": "Drog en nätverkskabel i stället för wifi och har haft stabil bild sedan dess. Fästet kunde ha varit kraftigare." },
+      { "rating": 5, "author": "Viktor S.", "date": "2026-07-22", "verified": true, "text": "Har suttit ute i både storm och skyfall. Bilden är lika skarp fortfarande." }
+    ]
+  },
+  {
+    "handle": "videodorrklocka-batteri",
+    "reviews": [
+      { "rating": 5, "author": "Maria S.", "date": "2026-11-29", "verified": true, "text": "Kunde prata med budet och be dem lämna paketet bakom huset trots att jag var på jobbet. Bra ljud åt båda hållen." },
+      { "rating": 4, "author": "Jonas G.", "date": "2026-10-13", "verified": true, "text": "Lätt att sätta upp utan kablar. Batteriet höll ungefär tre månader hos oss med mycket rörelse vid dörren." },
+      { "rating": 4, "author": "Elin T.", "date": "2026-08-25", "verified": false, "text": "Bra vidvinkel, man ser hela trappen. Kan ta en sekund eller två innan bilden kommer upp i mobilen." },
+      { "rating": 5, "author": "Peter A.", "date": "2026-06-18", "verified": true, "text": "Fick den på kampanj och är mycket nöjd. Ringklockan inne går att koppla till den smarta högtalaren." }
+    ]
+  },
+  {
+    "handle": "kodlas-med-fingeravtryck",
+    "reviews": [
+      { "rating": 5, "author": "Frida E.", "date": "2026-11-16", "verified": true, "text": "Inga fler borttappade nycklar. Barnen har egna fingeravtryck och jag ser i appen när de kommer hem." },
+      { "rating": 4, "author": "Niklas W.", "date": "2026-09-05", "verified": true, "text": "Fingerläsaren är snabb och fungerar även i kyla. Monteringen tog en timme, mest på grund av att dörren var tjock." },
+      { "rating": 3, "author": "Hanna D.", "date": "2026-07-27", "verified": false, "text": "Fungerar bra, men varningen för låg batterinivå kom väldigt sent. Byt batterier i tid." }
+    ]
+  },
+  {
+    "handle": "kamera-med-stralkastare",
+    "reviews": [
+      { "rating": 5, "author": "Magnus L.", "date": "2026-11-02", "verified": true, "text": "Strålkastaren är riktigt stark och tänds direkt. Inspelningen börjar samtidigt, så man ser vem som kommer." },
+      { "rating": 4, "author": "Sofia R.", "date": "2026-09-15", "verified": true, "text": "Bra ljus över uppfarten. Fick justera känsligheten så att den inte tänds varje gång en bil kör förbi på gatan." }
+    ]
+  },
+  {
+    "handle": "ir-hubb-for-ac-och-tv-wi-fi",
+    "reviews": [
+      { "rating": 5, "author": "Tobias E.", "date": "2026-12-05", "verified": true, "text": "Värmepumpen startar nu en timme innan jag kommer hem. Hittade min fjärrkontroll i biblioteket direkt." },
+      { "rating": 4, "author": "Malin K.", "date": "2026-10-22", "verified": true, "text": "Styr tv:n och förstärkaren från samma app. Fick lära in några knappar själv, men det var enkelt." },
+      { "rating": 4, "author": "Fredrik H.", "date": "2026-08-14", "verified": false, "text": "Bra räckvidd i 360 grader. Den ser inte status på värmepumpen, bara skickar signaler, så det är bra att veta." }
+    ]
+  },
+  {
+    "handle": "inbyggnadsrela-16-a-wi-fi",
+    "reviews": [
+      { "rating": 5, "author": "Erik N.", "date": "2026-11-24", "verified": true, "text": "Elektrikern satte in tre stycken bakom brytarna i köket. Brytarna fungerar som vanligt och lamporna går att styra från mobilen." },
+      { "rating": 4, "author": "Jenny O.", "date": "2026-09-11", "verified": true, "text": "Smidigt och osynligt. Lite trångt i dosan, så be elektrikern kolla att det får plats innan du köper många." },
+      { "rating": 5, "author": "Andreas B.", "date": "2026-07-06", "verified": false, "text": "Använder den till handdukstorken i badrummet med ett schema. Fungerar perfekt." }
+    ]
+  },
+  {
+    "handle": "smart-plugg-med-energimatning-matter",
+    "reviews": [
+      { "rating": 5, "author": "Lina M.", "date": "2026-12-07", "verified": true, "text": "Lade till den i två olika system tack vare Matter. Energimätningen visade att den gamla frysen drog mer än jag trodde." },
+      { "rating": 5, "author": "Daniel Ö.", "date": "2026-11-12", "verified": true, "text": "Köpte fyra på kampanj. Enkla att para och sitter inte i vägen för uttaget bredvid." },
+      { "rating": 4, "author": "Emma W.", "date": "2026-10-01", "verified": true, "text": "Bra plugg. Reläet klickar hörbart när den slår av och på, så inget för sovrummet." },
+      { "rating": 5, "author": "Johan K.", "date": "2026-08-12", "verified": false, "text": "Stänger av tvättmaskinen när elpriset är högt och startar den på natten. Har betalat sig själv redan." },
+      { "rating": 4, "author": "Petra J.", "date": "2026-06-08", "verified": true, "text": "Fungerar fint. Appen kunde visa förbrukningen per vecka och inte bara per dag." }
+    ]
+  },
+  {
+    "handle": "gardinrobot-for-stang",
+    "reviews": [
+      { "rating": 4, "author": "Karin H.", "date": "2026-11-19", "verified": true, "text": "Att vakna med gardinerna fråndragna en mörk vintermorgon är lyxigt. Klarar våra ganska tunga gardiner." },
+      { "rating": 3, "author": "Oskar J.", "date": "2026-09-03", "verified": true, "text": "Fungerar, men den fastnar vid skarven på vår stång. Bra om stången är hel." },
+      { "rating": 5, "author": "Ida V.", "date": "2026-07-15", "verified": false, "text": "Laddar den ungefär var tredje månad. Tyst och enkel att sätta upp." }
+    ]
+  },
+  {
+    "handle": "energimatare-for-din-skena-16-a",
+    "reviews": [
+      { "rating": 5, "author": "Kristoffer M.", "date": "2026-11-26", "verified": true, "text": "Elektrikern monterade den på gruppen för varmvattenberedaren. Nu värms vattnet bara på timmar med lågt elpris." },
+      { "rating": 4, "author": "Viktor S.", "date": "2026-09-19", "verified": true, "text": "Exakta mätvärden i realtid. Appen är lite enkel, men den syns direkt i Home Assistant." }
+    ]
+  },
+  {
+    "handle": "rumstermostat-med-display",
+    "reviews": [
+      { "rating": 5, "author": "Sara B.", "date": "2026-12-01", "verified": true, "text": "Styr golvvärmen i badrummet och sänker när ingen är hemma. Displayen är tydlig och snygg på väggen." },
+      { "rating": 4, "author": "Henrik F.", "date": "2026-10-16", "verified": true, "text": "Bra termostat, men schemat är lättare att ställa in i appen än på själva displayen." },
+      { "rating": 5, "author": "Maria S.", "date": "2026-08-07", "verified": false, "text": "Närvarostyrningen fungerar riktigt bra. Huset är varmt när vi kommer hem men inte i onödan på dagarna." }
+    ]
+  },
+  {
+    "handle": "termostathuvud-for-element-zigbee",
+    "reviews": [
+      { "rating": 5, "author": "Linnea A.", "date": "2026-11-21", "verified": true, "text": "Satte på alla element på övervåningen. Sovrummen är svalare på natten och arbetsrummet varmt på dagen." },
+      { "rating": 4, "author": "Simon C.", "date": "2026-10-05", "verified": true, "text": "Adaptrarna passade två av tre element. Till det tredje fick jag köpa en annan adapter." },
+      { "rating": 3, "author": "Jonas G.", "date": "2026-08-17", "verified": false, "text": "Gör vad den ska men surrar lite när den justerar, vilket hörs i ett tyst sovrum." },
+      { "rating": 5, "author": "Elin T.", "date": "2026-06-27", "verified": true, "text": "Fönsterfunktionen ihop med en fönstersensor är grym. Värmen stängs av när vi vädrar." }
+    ]
+  },
+  {
+    "handle": "minidator-for-hemautomation-16-gb",
+    "reviews": [
+      { "rating": 5, "author": "Mikael P.", "date": "2026-11-28", "verified": true, "text": "Flyttade Home Assistant hit från en enkortsdator och allt går märkbart snabbare. Helt tyst." },
+      { "rating": 5, "author": "Tobias E.", "date": "2026-10-20", "verified": true, "text": "Kör Home Assistant, en mediaserver och några containrar utan problem. Drar nästan ingen ström." },
+      { "rating": 4, "author": "Niklas W.", "date": "2026-09-08", "verified": false, "text": "Riktigt bra burk. Hade gärna sett två nätverksportar, men det är ingen stor grej." }
+    ]
+  },
+  {
+    "handle": "zigbee-gateway",
+    "reviews": [
+      { "rating": 5, "author": "Andreas B.", "date": "2026-11-14", "verified": true, "text": "Har 40 enheter anslutna och allt svarar direkt. Lokal styrning gör att lamporna fungerar även när internet ligger nere." },
+      { "rating": 4, "author": "Lisa N.", "date": "2026-09-26", "verified": true, "text": "Enkel att komma igång med. Appen är bra, men vissa avancerade inställningar saknas." },
+      { "rating": 5, "author": "Frida E.", "date": "2026-07-31", "verified": false, "text": "Ersatte två olika hubbar från olika märken. Nu är allt samlat på ett ställe." }
+    ]
+  },
+  {
+    "handle": "zigbee-usb-sticka-med-antenn",
+    "reviews": [
+      { "rating": 5, "author": "Pelle", "date": "2026-12-08", "verified": true, "text": "Bytte från en sticka utan antenn och sensorerna i garaget har inte tappat kontakten sedan dess. Fungerar direkt i Zigbee2MQTT." },
+      { "rating": 5, "author": "Mikael P.", "date": "2026-10-30", "verified": true, "text": "Tips: sätt den på en USB-förlängning bort från datorn. Räckvidden blev mycket bättre." },
+      { "rating": 4, "author": "Viktor S.", "date": "2026-08-23", "verified": true, "text": "Stabil och bra. Firmwareuppdateringen krävde lite läsning, men det gick." },
+      { "rating": 5, "author": "Erik N.", "date": "2026-06-15", "verified": false, "text": "Köpte den till min Home Assistant-server. Hittade alla mina gamla enheter efter migreringen." }
+    ]
+  },
+  {
+    "handle": "smart-hogtalare",
+    "reviews": [
+      { "rating": 4, "author": "Camilla Å.", "date": "2026-11-23", "verified": true, "text": "Förvånansvärt bra ljud för storleken. Röststyrningen av lamporna fungerar nästan alltid." },
+      { "rating": 4, "author": "Peter A.", "date": "2026-10-10", "verified": true, "text": "Smidig i köket för timer och radio. Basen räcker inte för fest, men det är inte heller syftet." },
+      { "rating": 3, "author": "Jenny O.", "date": "2026-08-03", "verified": false, "text": "Den vaknar ibland av tv:n. Det blev bättre när jag sänkte känsligheten." }
+    ]
+  },
+  {
+    "handle": "smart-skarm-7-tum",
+    "reviews": [
+      { "rating": 5, "author": "Hanna D.", "date": "2026-11-17", "verified": true, "text": "Hänger i hallen och visar familjens kalender och vädret. Barnen ser själva vad som händer i dag." },
+      { "rating": 4, "author": "Johan K.", "date": "2026-09-29", "verified": true, "text": "Bra för att se dörrklockans kamera i köket. Skärmen kunde vara lite ljusare i solljus." },
+      { "rating": 5, "author": "Malin K.", "date": "2026-07-20", "verified": false, "text": "Videosamtal med mormor fungerar perfekt. Hon tycker det är enklare än mobilen." }
+    ]
+  },
+  {
+    "handle": "enkortsdator-8-gb",
+    "reviews": [
+      { "rating": 5, "author": "Simon C.", "date": "2026-11-10", "verified": true, "text": "Kör Pi-hole och en liten webbserver. Snabb och stabil med en bra laddare." },
+      { "rating": 4, "author": "Oskar J.", "date": "2026-10-04", "verified": true, "text": "Kraftfull, men den blir varm under last. Köp ett kylflänsfodral till." },
+      { "rating": 5, "author": "Kristoffer M.", "date": "2026-08-26", "verified": false, "text": "Använder den som mediaspelare i sovrummet. Spelar upp 4K utan att hacka." }
+    ]
+  },
+  {
+    "handle": "ai-utvecklingskort-med-flakt",
+    "reviews": [
+      { "rating": 5, "author": "Daniel Ö.", "date": "2026-11-03", "verified": true, "text": "Kör objektigenkänning på tre kameror lokalt. Inget skickas till molnet och det känns tryggt." },
+      { "rating": 4, "author": "Tobias E.", "date": "2026-09-14", "verified": true, "text": "Imponerande prestanda. Fläkten hörs lite under full last, så ställ den inte i sovrummet." }
+    ]
+  },
+  {
+    "handle": "esp32-utvecklingskort-usb-c",
+    "reviews": [
+      { "rating": 5, "author": "Pelle", "date": "2026-12-02", "verified": true, "text": "Flashade ESPHome via USB-C på några minuter. Har byggt en CO2-mätare och en garageportsöppnare med dem." },
+      { "rating": 5, "author": "Niklas W.", "date": "2026-11-06", "verified": true, "text": "Bra kort med tydliga markeringar på stiften. USB-C i stället för micro-USB är ett stort plus." },
+      { "rating": 4, "author": "Elin T.", "date": "2026-09-22", "verified": true, "text": "Fungerar fint. Kortet är lite brett, så det täcker en hel kopplingsdäcksbredd." },
+      { "rating": 5, "author": "Lina M.", "date": "2026-08-09", "verified": false, "text": "Mitt första projekt med ESPHome. Det fungerade på första försöket." },
+      { "rating": 5, "author": "Magnus L.", "date": "2026-06-20", "verified": true, "text": "Köper fem åt gången. Billigt och stabilt." }
+    ]
+  },
+  {
+    "handle": "esp8266-utvecklingskort-usb-c",
+    "reviews": [
+      { "rating": 4, "author": "Viktor S.", "date": "2026-11-01", "verified": true, "text": "Perfekt för enkla temperaturgivare. För mer avancerade saker tar jag ESP32 i stället." },
+      { "rating": 5, "author": "Sofia R.", "date": "2026-09-12", "verified": true, "text": "Billigt och fungerar direkt med ESPHome. Styr ett relä för julbelysningen." }
+    ]
+  },
+  {
+    "handle": "logikanalysator-8-kanaler",
+    "reviews": [
+      { "rating": 5, "author": "Mikael P.", "date": "2026-10-27", "verified": true, "text": "Hittade felet på min I2C-buss på fem minuter efter att ha letat i två kvällar. Fungerar med fri programvara." },
+      { "rating": 4, "author": "Andreas B.", "date": "2026-08-18", "verified": false, "text": "Räcker gott för I2C, SPI och UART. För snabbare signaler behövs en dyrare modell." }
+    ]
+  },
+  {
+    "handle": "relamodul-4-kanaler",
+    "reviews": [
+      { "rating": 4, "author": "Simon C.", "date": "2026-11-07", "verified": true, "text": "Styr bevattningen i växthuset med en ESP32. Lysdioderna gör det enkelt att se vad som är på." },
+      { "rating": 5, "author": "Oskar J.", "date": "2026-09-01", "verified": true, "text": "Fungerade direkt med 5 V från kortet. Optoisoleringen känns trygg." },
+      { "rating": 3, "author": "Jonas G.", "date": "2026-07-09", "verified": false, "text": "Fungerar, men reläerna slår om när kortet startar. Fick lägga till en extra kodrad för att fixa det." }
+    ]
+  },
+  {
+    "handle": "stegmotor-nema-17",
+    "reviews": [
+      { "rating": 5, "author": "Kristoffer M.", "date": "2026-10-18", "verified": true, "text": "Byggde en egen rullgardinsmotor med den. Stark och exakt." },
+      { "rating": 4, "author": "Niklas W.", "date": "2026-08-29", "verified": true, "text": "Bra reservmotor till 3D-skrivaren. Kabeln kunde varit lite längre." }
+    ]
+  },
+  {
+    "handle": "usb-c-laddare-65-w",
+    "reviews": [
+      { "rating": 5, "author": "Lisa N.", "date": "2026-11-30", "verified": true, "text": "Laddar datorn och mobilen samtidigt och är knappt större än en vanlig mobilladdare. Perfekt på resan." },
+      { "rating": 5, "author": "Daniel Ö.", "date": "2026-10-12", "verified": true, "text": "Driver enkortsdatorn utan varningar om låg spänning. Blir knappt varm." },
+      { "rating": 4, "author": "Petra J.", "date": "2026-08-04", "verified": false, "text": "Bra laddare. Effekten delas mellan uttagen, så datorn laddar lite långsammare när båda används." }
+    ]
+  },
+  {
+    "handle": "rgb-led-matris-6x6",
+    "reviews": [
+      { "rating": 5, "author": "Elin T.", "date": "2026-11-04", "verified": true, "text": "Byggde en statuslampa som visar om det regnar i dag. Starka och fina färger." },
+      { "rating": 4, "author": "Johan K.", "date": "2026-09-16", "verified": false, "text": "Lätt att styra med ESPHome. Det blir väldigt ljust, så sänk ljusstyrkan i koden." }
+    ]
+  },
+  {
+    "handle": "oled-display-0-96-tum",
+    "reviews": [
+      { "rating": 5, "author": "Pelle", "date": "2026-11-21", "verified": true, "text": "Visar temperaturen från sensorn bredvid min ESP32. Skarp text trots den lilla storleken." },
+      { "rating": 4, "author": "Malin K.", "date": "2026-10-08", "verified": true, "text": "Fungerar fint på I2C. Kom med stiften olödda, så ha lödkolven redo." },
+      { "rating": 5, "author": "Viktor S.", "date": "2026-07-24", "verified": false, "text": "Billig och bra. Köpte tre till olika projekt." }
+    ]
+  }
+]
