@@ -93,3 +93,19 @@ Innan jag byggde något av prisskyddet satte jag upp ett minimalt skelett som gi
 ### Logga och favicon
 
 Loggan är ett hus som består av noder och streck, alltså nod och hem som i namnet. Först provade jag ett N av noder, men huset var enklare och säger direkt att butiken handlar om hemmet. Märket är ritat som SVG och ligger direkt i headern, där det tar textfärgen från temat i stället för en egen färg. Faviconen är en förenklad version på mörk bakgrund, eftersom mellanrummen mellan noderna och strecken försvinner i 16 pixlar. Butiksägaren kan byta faviconen i temaredigeraren utan att röra koden.
+
+### Recensioner
+
+Kunderna kan skriva egna recensioner på produktsidan, ungefär som hos Clas Ohlson. Jag byggde det själv i stället för att installera en färdig app som Judge.me, eftersom jag ville att koden och utseendet skulle höra till mitt eget tema.
+
+Recensionerna sparas som metaobjekt i Shopify. En ny recension blir ett utkast som inte syns i butiken förrän butiksägaren har godkänt den i admin. Då behövs ingen egen databas eller adminsida för recensionerna, och spam eller olämpliga texter når aldrig butiken.
+
+Formuläret skickas via Shopifys app proxy till samma server som prisskyddet. Shopify signerar varje anrop och skickar med vilken kund som är inloggad, så servern kan lita på att det är en riktig kund. Bara inloggade kunder kan skriva, och varje kund kan bara recensera samma produkt en gång. Har kunden köpt produkten får recensionen märket Verifierat köp. Innan jag byggde resten testade jag att kundens id verkligen följde med.
+
+### Namnet på recensionen
+
+Först tänkte jag hämta kundens namn från Shopify och visa det som "Anna L.". Men appen får inte läsa namn utan en särskild behörighet för skyddade kunduppgifter. I stället skriver kunden själv vilket namn som ska visas, och fältet är förifyllt när kontot har ett namn. Det blev bättre än min första plan. Appen behöver inte läsa några personuppgifter alls, och kunden bestämmer själv vad som publiceras.
+
+### Påhittade recensioner
+
+Produkterna är påhittade, och då blir recensionerna det också. Jag lade in några per produkt med ett script så att butiken inte ser tom ut, och under listan står det att de är påhittade. Produktsidan visar fem recensioner åt gången och har en knapp för att visa fler.
