@@ -31,8 +31,9 @@
   --control-height: 3rem;
   --logo-mark-size: 1.75rem;
   --step-number-size: 1.75rem;
-  --step-min-width: 14rem;
   --log-time-width: 9rem;
+  --thumb-size: 3rem;
+  --checkbox-size: 1.25rem;
 
   --radius-md: 8px;
   --radius-sm: calc(var(--radius-md) / 2);

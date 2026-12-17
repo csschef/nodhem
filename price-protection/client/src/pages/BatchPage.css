@@ -1,20 +1,18 @@
 .steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--step-min-width), 1fr));
-  gap: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-6);
   padding: 0;
   list-style: none;
 }
 
 .steps__item {
-  display: grid;
-  align-content: start;
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
-  padding: var(--space-5);
-}
-
-.steps__item[aria-current='step'] {
-  border-color: var(--color-accent);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
 }
 
 .steps__number {
@@ -22,18 +20,43 @@
   place-items: center;
   width: var(--step-number-size);
   height: var(--step-number-size);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background-color: var(--color-background);
-  color: var(--color-text-muted);
+  background-color: var(--color-surface);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
 }
 
+.steps__item[data-done] .steps__number {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.steps__item[aria-current='step'] {
+  color: var(--color-text);
+}
+
 .steps__item[aria-current='step'] .steps__number {
+  border-color: var(--color-accent);
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 
-.steps__title {
-  font-size: var(--font-size-md);
+.batch__error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-error);
+}
+
+@media (max-width: 749px) {
+  .steps__item:not([aria-current='step']) .steps__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
