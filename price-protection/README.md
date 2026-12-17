@@ -130,6 +130,10 @@ Shopify sends a `refunds/create` webhook to `/api/webhooks/refunds` every time a
 
 If the customer has already received the first email, they get a short email about the change, so the code in the checkout never differs from what the customer was told. The server answers Shopify first and sends the email afterwards with Vercel's `waitUntil`, since Shopify only waits five seconds for an answer.
 
+This is the email from the same test order, #1001, after the LED strip was returned:
+
+<img src="docs/screenshots/email-code-disabled.png" alt="The email a customer gets when a return disables their code" width="420">
+
 The server always compares against what Shopify says right now instead of counting refunds, so a webhook that arrives twice changes nothing the second time.
 
 The webhook is registered once with `npm run register-webhook`, which reads the Shopify keys from `.env`.
