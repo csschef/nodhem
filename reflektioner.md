@@ -60,7 +60,7 @@ Servern och adminsidan läggs på Vercel. Jag har deployat där förut, gratisni
 
 ### Hur kunden får koden
 
-Kunden får rabattkoden både i ett mejl genom Resend och på sitt konto i butiken. Mejlet är det som jag vet når kunden, och på kontot finns koden kvar även om mejlet försvinner i inkorgen vilket är en risk om jag inte har en verifierad domän med SPF, DKIM och DMARC. Eftersom jag inte har en egen domän kommer dessutom Resend mejlet endast till min inkorg. Men det räcker för testsyfte.
+Kunden får rabattkoden i ett mejl genom Resend. Från början skulle koden också synas på kontot i butiken, så att den finns kvar även om mejlet försvinner i inkorgen, vilket är en risk om jag inte har en verifierad domän med SPF, DKIM och DMARC. Men Shopifys nya kundkonton går inte att ändra med temat, och en egen sida för koderna fick stå tillbaka för kraven i uppgiften. Eftersom jag inte har en egen domän kommer dessutom Resend-mejlet endast till min inkorg. Men det räcker för testsyfte.
 
 ### Inloggning
 
@@ -142,4 +142,4 @@ En rabattkod i Shopify kan bara användas en gång och gäller varorna, inte fra
 
 ### Kassan och kontosidan
 
-Kassan och kundkontot är Shopifys egna sidor som temat inte når, så där fungerar varken Liquid eller min CSS. I stället ställde jag in samma logotyp, accentfärg och typsnitt i Shopifys redigerare för kassan och kundkonton, så att kunden inte märker när den lämnar butiken. Inställningarna sparas i Shopify och inte i repot, så i repot finns bara logotypen som PNG med genomskinlig bakgrund.
+Kassan och kundkontot är Shopifys egna sidor som temat inte når, så där fungerar varken Liquid eller min CSS. I stället ställde jag in samma logotyp, färger och typsnitt i Shopifys redigerare. Kassan känns nu som en del av butiken, men kontosidan ändrades knappt. Den har samma layout i alla butiker sedan Shopify bytte till nya kundkonton, och det kan jag inte påverka från ett tema vilket stör mig enormt. Inställningarna sparas i Shopify och inte i repot, så i repot finns bara logotypen som PNG med genomskinlig bakgrund.

@@ -9,7 +9,7 @@ When the store lowers prices, customers who bought the product in the last 14 da
 3. On confirm, the server updates the prices through the Shopify Admin API.
 4. It finds orders from the last 14 days containing those products and calculates the difference per order line.
 5. Each order line gets its own discount code, locked to that customer, valid once and only from 21 days after the purchase.
-6. The customer is notified by email and can see the code on their account.
+6. The customer gets the code by email.
 7. If the product is returned, a Shopify webhook lowers or disables the code.
 
 Every step is written to a log that the admin can read on its own page.
