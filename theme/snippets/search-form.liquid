@@ -1,0 +1,50 @@
+{% doc %}
+  Sökfält med knapp, för sök- och 404-sidan.
+
+  @param {string} id - Unikt id för fältet
+  @param {string} [class] - Extra klass på formuläret
+{% enddoc %}
+
+<form class="search-form {{ class }}" action="{{ routes.search_url }}" method="get" role="search">
+  <label class="visually-hidden" for="{{ id }}">{{ 'search.title' | t }}</label>
+  <input
+    id="{{ id }}"
+    type="search"
+    name="q"
+    value="{{ search.terms | escape }}"
+    placeholder="{{ 'search.placeholder' | t }}"
+    autocomplete="off"
+  >
+  <input type="hidden" name="options[prefix]" value="last">
+  <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+</form>
+
+{% stylesheet %}
+  .search-form {
+    display: flex;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: var(--search-width);
+  }
+
+  .search-form input[type='search'] {
+    flex: 1;
+    min-width: 0;
+    height: var(--control-height);
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .search-form input[type='search']::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-form input[type='search']:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 0;
+    border-color: var(--color-accent);
+  }
+{% endstylesheet %}

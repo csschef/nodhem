@@ -1,8 +1,8 @@
 {
   "404": {
-    "title": "404",
-    "not_found": "Sidan hittades inte.",
-    "back_to_shopping": "Tillbaka till butiken"
+    "title": "Sidan finns inte",
+    "not_found": "Länken kan vara gammal eller felstavad. Sök efter det du letar efter eller gå tillbaka till butiken.",
+    "back_to_shopping": "Till startsidan"
   },
   "accessibility": {
     "skip_to_content": "Hoppa till innehållet",
@@ -141,10 +141,15 @@
   },
   "search": {
     "title": "Sök",
-    "placeholder": "Sök bland produkter, sidor och artiklar",
+    "placeholder": "Sök bland produkter och sidor",
     "submit": "Sök",
-    "no_results_html": "Inga resultat för {{ terms }}",
-    "results_for_html": "{{ count }} resultat för {{ terms }}"
+    "results": {
+      "one": "{{ count }} träff för ”{{ terms }}”",
+      "other": "{{ count }} träffar för ”{{ terms }}”"
+    },
+    "no_results": "Inga träffar för ”{{ terms }}”. Testa ett annat ord eller titta bland alla produkter.",
+    "all_products": "Visa alla produkter",
+    "pages": "Sidor"
   },
   "sort": {
     "label": "Sortera"
