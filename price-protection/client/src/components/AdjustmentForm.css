@@ -1,0 +1,115 @@
+.adjustment {
+  display: grid;
+  grid-template-columns: minmax(0, var(--adjustment-form-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.adjustment__form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.adjustment__value .field__error {
+  margin-top: calc(var(--space-1) * -1);
+}
+
+.adjustment__input {
+  padding-inline-end: var(--space-7);
+  font-variant-numeric: tabular-nums;
+}
+
+.adjustment__unit {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--space-4);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.adjustment__compare {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.adjustment__check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.adjustment__note {
+  padding-inline-start: calc(var(--checkbox-size) + var(--space-3));
+  font-size: var(--font-size-sm);
+}
+
+.adjustment__preview {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.adjustment__heading {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-md);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table th,
+.price-table td {
+  padding: var(--space-3) var(--space-5);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.price-table th:first-child {
+  text-align: start;
+  white-space: normal;
+  font-weight: var(--font-weight-medium);
+}
+
+.price-table thead th {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.price-table tbody tr {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.price-table tr[data-unchanged] td {
+  color: var(--color-text-muted);
+}
+
+.price-table tr[data-invalid] {
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+@media (max-width: 989px) {
+  .adjustment {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 749px) {
+  .price-table th,
+  .price-table td {
+    padding-inline: var(--space-3);
+  }
+
+  .price-table th:last-child,
+  .price-table td:last-child {
+    display: none;
+  }
+}

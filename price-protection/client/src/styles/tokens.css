@@ -34,6 +34,7 @@
   --log-time-width: 9rem;
   --thumb-size: 3rem;
   --checkbox-size: 1.25rem;
+  --adjustment-form-width: 26rem;
 
   --radius-md: 8px;
   --radius-sm: calc(var(--radius-md) / 2);

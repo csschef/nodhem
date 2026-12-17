@@ -23,7 +23,7 @@ export async function fetchProducts() {
   do {
     const { products: page }: ProductPage = await shopifyGraphql<ProductPage>(
       `query ($cursor: String) {
-        products(first: 100, after: $cursor, sortKey: TITLE) {
+        products(first: 100, after: $cursor) {
           nodes {
             id
             title
@@ -40,6 +40,8 @@ export async function fetchProducts() {
     products.push(...page.nodes);
     cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
   } while (cursor);
+
+  products.sort((a, b) => a.title.localeCompare(b.title, 'sv'));
 
   return products.map((product) => ({
     id: product.id,

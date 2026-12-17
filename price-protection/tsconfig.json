@@ -10,5 +10,5 @@
     "typeRoots": ["./node_modules/@types"],
     "types": ["node"]
   },
-  "include": ["src", "api", "scripts"]
+  "include": ["src", "api", "scripts", "shared"]
 }
