@@ -129,6 +129,18 @@
     ]
   },
   {
+    "name": "t:general.analytics",
+    "settings": [
+      {
+        "type": "text",
+        "id": "gtm_id",
+        "default": "GTM-NDXQMHFF",
+        "label": "t:labels.gtm_id",
+        "info": "t:info.gtm_id"
+      }
+    ]
+  },
+  {
     "name": "t:general.favicon",
     "settings": [
       {

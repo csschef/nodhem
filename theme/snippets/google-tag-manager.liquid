@@ -1,0 +1,47 @@
+{%- liquid
+  assign gtm_id = settings.gtm_id | strip | upcase
+-%}
+
+{%- if gtm_id != blank and request.design_mode == false -%}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500,
+    });
+    gtag('js', new Date());
+
+    (function () {
+      function updateConsent(analytics, marketing) {
+        var ads = marketing ? 'granted' : 'denied';
+        gtag('consent', 'update', {
+          ad_storage: ads,
+          ad_user_data: ads,
+          ad_personalization: ads,
+          analytics_storage: analytics ? 'granted' : 'denied',
+        });
+      }
+
+      document.addEventListener('visitorConsentCollected', function (event) {
+        updateConsent(event.detail.analyticsAllowed, event.detail.marketingAllowed);
+      });
+
+      if (window.Shopify && window.Shopify.loadFeatures) {
+        window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '1.0' }], function (error) {
+          if (error) return;
+          var privacy = window.Shopify.customerPrivacy;
+          updateConsent(privacy.analyticsProcessingAllowed(), privacy.marketingAllowed());
+        });
+      }
+    })();
+  </script>
+  {% # theme-check-disable-next-line RemoteAsset %}
+  <script async src="https://www.googletagmanager.com/gtm.js?id={{ gtm_id | url_encode }}"></script>
+{%- endif -%}
