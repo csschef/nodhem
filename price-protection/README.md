@@ -14,6 +14,32 @@ When the store lowers prices, customers who bought the product in the last 14 da
 
 Every step is written to a log that the admin can read on its own page.
 
+## Admin page
+
+The screenshots are from the live admin page, after test orders in the store.
+
+Select products, filtered by category or search:
+
+<img src="docs/screenshots/admin-products.png" alt="Selecting products for a price change">
+
+Choose the change and see the new prices before going on:
+
+<img src="docs/screenshots/admin-adjustment.png" alt="Choosing a 10 % price decrease">
+
+The preview shows every code that will be created and what it costs the store. This customer already has a code for an earlier price drop, so the new code only covers the last 50 kr per unit:
+
+<img src="docs/screenshots/admin-preview.png" alt="Preview of the codes a price change creates">
+
+The last step before anything changes, and the result. This batch set a test price back up, so no codes were created:
+
+<img src="docs/screenshots/admin-confirm.png" alt="Confirming the price change">
+
+<img src="docs/screenshots/admin-result.png" alt="The result after a price change">
+
+The log, newest first. It shows the price changes, the codes, the emails and the returns from the test orders:
+
+<img src="docs/screenshots/admin-log.png" alt="The log page">
+
 ## Rules
 
 - One code per order line, so a return only affects the code for that product.
