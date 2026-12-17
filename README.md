@@ -8,6 +8,18 @@ Nodhem is a Shopify store for smart home products, built for assignment 1 in the
 
 The store is a development store and is password protected, and the admin page needs a login. Both passwords are in the submission.
 
+## Screenshots
+
+<img src="docs/screenshots/store-home.png" alt="Start page">
+
+<img src="docs/screenshots/store-collection.png" alt="Category page">
+
+<img src="docs/screenshots/store-product.png" alt="Product page">
+
+<img src="docs/screenshots/store-cart.png" alt="Cart">
+
+<img src="docs/screenshots/store-home-mobile.png" alt="Start page on mobile" width="280"> <img src="docs/screenshots/store-product-mobile.png" alt="Product page on mobile" width="280">
+
 ## Contents
 
 | Folder | Contents |
@@ -35,11 +47,13 @@ How it works, the rules and the data model are described in [`price-protection/R
 
 Logged in customers can review products on the product page. The form posts through a Shopify app proxy to the same server as price protection, which checks the proxy signature and saves the review as a metaobject in draft. The store owner approves it in the Shopify admin before it shows. Each customer can review a product once, and reviews from customers who bought the product are marked as verified.
 
+<img src="docs/screenshots/store-reviews.png" alt="Reviews on a product page">
+
 ## Google Analytics
 
 The theme loads Google Tag Manager, and Google Analytics is a tag in the container. The container id is a theme setting, so it can be changed or removed in the theme editor. Measuring starts with all consent denied and is turned on when the customer accepts in Shopify's cookie banner (Consent Mode v2). Nothing is measured in the theme editor.
 
-<img src="docs/screenshots/ga4-realtime.png" alt="Google Analytics showing visitors in real time" width="720">
+<img src="docs/screenshots/ga4-realtime.png" alt="Google Analytics showing visitors in real time">
 
 ## Running locally
 
