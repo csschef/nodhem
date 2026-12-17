@@ -1,15 +1,29 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { verifyAppProxy } from './app-proxy.js';
+import { login, logout, requireAdmin, session } from './auth.js';
 import { databaseIsUp } from './db.js';
+import { readLog } from './log.js';
 import { createReview } from './reviews.js';
 
 const app = express();
 
+app.set('trust proxy', 1);
 app.use(express.json());
 
 app.get('/api/health', async (_req, res) => {
   const database = await databaseIsUp();
   res.status(database ? 200 : 503).json({ status: database ? 'ok' : 'error', database });
+});
+
+app.post('/api/login', login);
+app.post('/api/logout', logout);
+app.get('/api/session', session);
+
+app.use('/api/admin', requireAdmin);
+
+app.get('/api/admin/log', async (req, res) => {
+  const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 500);
+  res.json({ entries: await readLog(limit) });
 });
 
 app.post('/api/proxy/reviews', verifyAppProxy, createReview);

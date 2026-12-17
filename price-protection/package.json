@@ -9,6 +9,7 @@
     "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "tsx watch --env-file=../.env src/local.ts",
     "dev:web": "vite",
+    "hash-password": "tsx scripts/hash-password.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json",
     "build": "npm run typecheck && vite build"
   },

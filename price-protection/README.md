@@ -103,3 +103,22 @@ The database stores no names or email addresses, only Shopify ids, amounts and d
 Create a Postgres database and run [db/schema.sql](db/schema.sql) against it. The connection string goes in `DATABASE_URL` in the `.env` file at the repository root.
 
 Use `sslmode=verify-full` in the connection string so the server checks the database certificate.
+
+## Admin login
+
+The admin page has a single password. Run `npm run hash-password`, type the password twice and copy the two lines it prints into `.env` and into the environment variables on Vercel:
+
+- `ADMIN_PASSWORD_HASH` is a scrypt hash of the password. The password itself is never stored.
+- `SESSION_SECRET` signs the login cookie. Changing it logs everyone out.
+
+A login lasts 8 hours. After five wrong passwords from the same address, login is blocked for 15 minutes. Attempts are stored with a hash of the IP address and deleted after a day.
+
+## Environment variables
+
+| Name | Used for |
+| --- | --- |
+| `DATABASE_URL` | Postgres connection (pooled) |
+| `SHOPIFY_CLIENT_ID` | Shopify app, client credentials |
+| `SHOPIFY_CLIENT_SECRET` | Shopify app, client credentials and app proxy signature |
+| `ADMIN_PASSWORD_HASH` | Admin login |
+| `SESSION_SECRET` | Admin login cookie |
