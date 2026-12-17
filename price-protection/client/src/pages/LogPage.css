@@ -49,9 +49,16 @@
   font-weight: var(--font-weight-medium);
 }
 
-.log__type[data-type='login_locked'] {
+.log__type[data-type='login_locked'],
+.log__type[data-type$='_failed'] {
   background-color: var(--color-error-soft);
   color: var(--color-error);
+}
+
+.log__type[data-type='code_created'],
+.log__type[data-type='batch_finished'] {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
 }
 
 @media (max-width: 749px) {

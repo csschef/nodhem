@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { verifyAppProxy } from './app-proxy.js';
+import { applyBatch } from './apply.js';
 import { login, logout, requireAdmin, session } from './auth.js';
 import { previewBatch } from './batch.js';
 import { databaseIsUp } from './db.js';
@@ -30,6 +31,7 @@ app.get('/api/admin/log', async (req, res) => {
 
 app.get('/api/admin/products', listProducts);
 app.post('/api/admin/batches/preview', previewBatch);
+app.post('/api/admin/batches', applyBatch);
 
 app.post('/api/proxy/reviews', verifyAppProxy, createReview);
 

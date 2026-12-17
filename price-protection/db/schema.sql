@@ -2,8 +2,10 @@ create table batches (
   id bigint generated always as identity primary key,
   adjustment_type text not null check (adjustment_type in ('percent', 'amount', 'fixed')),
   adjustment_value numeric(10, 2) not null check (adjustment_value >= 0),
+  direction text not null default 'decrease' check (direction in ('decrease', 'increase')),
+  set_compare_at boolean not null default false,
   product_count integer not null default 0,
-  status text not null default 'pending' check (status in ('pending', 'applied', 'failed')),
+  status text not null default 'pending' check (status in ('pending', 'applied', 'partial', 'failed')),
   created_at timestamptz not null default now(),
   finished_at timestamptz
 );
@@ -15,6 +17,8 @@ create table price_changes (
   variant_id text not null,
   old_price numeric(10, 2) not null,
   new_price numeric(10, 2) not null,
+  old_compare_at numeric(10, 2),
+  new_compare_at numeric(10, 2),
   created_at timestamptz not null default now()
 );
 

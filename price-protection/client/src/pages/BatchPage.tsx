@@ -9,6 +9,7 @@ import {
 } from '../../../shared/pricing';
 import { api } from '../api';
 import { AdjustmentForm, type Draft } from '../components/AdjustmentForm';
+import { BatchResultView, ConfirmSummary, type BatchResult } from '../components/ConfirmStep';
 import { PreviewStep, type Preview } from '../components/PreviewStep';
 import { ProductPicker } from '../components/ProductPicker';
 import type { Product } from '../types';
@@ -20,6 +21,7 @@ const noChange: Adjustment = { type: 'amount', direction: 'decrease', value: 0, 
 
 type Products = { status: 'loading' | 'error' } | { status: 'done'; list: Product[] };
 type PreviewState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'done'; preview: Preview };
+type ApplyState = { status: 'idle' | 'running' } | { status: 'error'; message: string } | { status: 'done'; result: BatchResult };
 
 const previewErrors: Record<string, string> = {
   products_changed: 'Produkterna har ändrats i Shopify sedan sidan laddades. Ladda om sidan och försök igen.',
@@ -48,6 +50,7 @@ export function BatchPage() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [draft, setDraft] = useState<Draft>({ action: 'decrease', unit: 'percent', value: '', setCompareAt: false });
   const [preview, setPreview] = useState<PreviewState>({ status: 'loading' });
+  const [applied, setApplied] = useState<ApplyState>({ status: 'idle' });
 
   const load = useCallback(async () => {
     setProducts({ status: 'loading' });
@@ -93,6 +96,28 @@ export function BatchPage() {
     } catch {
       setPreview({ status: 'error', message: 'Servern svarar inte. Försök igen.' });
     }
+  };
+
+  const apply = async () => {
+    setApplied({ status: 'running' });
+    try {
+      const { ok, data } = await api<BatchResult & { error?: string }>('/api/admin/batches', {
+        productIds: [...selected],
+        adjustment,
+      });
+      if (ok) setApplied({ status: 'done', result: data });
+      else setApplied({ status: 'error', message: previewErrors[data.error ?? ''] ?? 'Prisändringen misslyckades. Se loggen.' });
+    } catch {
+      setApplied({ status: 'error', message: 'Servern svarade inte. Kontrollera loggen innan du försöker igen.' });
+    }
+  };
+
+  const restart = () => {
+    setStep(0);
+    setSelected(new Set());
+    setDraft({ action: 'decrease', unit: 'percent', value: '', setCompareAt: false });
+    setApplied({ status: 'idle' });
+    load();
   };
 
   return (
@@ -195,7 +220,10 @@ export function BatchPage() {
                 type="button"
                 className="button"
                 disabled={preview.status !== 'done'}
-                onClick={() => setStep(3)}
+                onClick={() => {
+                  setApplied({ status: 'idle' });
+                  setStep(3);
+                }}
               >
                 Nästa
               </button>
@@ -204,14 +232,38 @@ export function BatchPage() {
         </>
       )}
 
-      {step === 3 && (
-        <div className="action-bar">
-          <span>Bekräfta</span>
-          <button type="button" className="button button--secondary" onClick={() => setStep(2)}>
-            Tillbaka
-          </button>
-        </div>
+      {step === 3 && preview.status === 'done' && applied.status !== 'done' && (
+        <>
+          <ConfirmSummary summary={preview.preview.summary} />
+          {applied.status === 'error' && <p className="batch__error">{applied.message}</p>}
+
+          <div className="action-bar">
+            <span aria-live="polite">
+              {applied.status === 'running' ? 'Ändrar priser och skapar koder...' : 'Sista steget'}
+            </span>
+            <div className="action-bar__buttons">
+              <button
+                type="button"
+                className="button button--secondary"
+                disabled={applied.status === 'running'}
+                onClick={() => setStep(2)}
+              >
+                Tillbaka
+              </button>
+              <button
+                type="button"
+                className="button"
+                disabled={applied.status === 'running' || applied.status === 'error'}
+                onClick={apply}
+              >
+                Ändra priser nu
+              </button>
+            </div>
+          </div>
+        </>
       )}
+
+      {step === 3 && applied.status === 'done' && <BatchResultView result={applied.result} onRestart={restart} />}
     </>
   );
 }

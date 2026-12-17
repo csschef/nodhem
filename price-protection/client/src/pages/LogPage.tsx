@@ -9,6 +9,12 @@ const typeLabels: Record<string, string> = {
   login: 'Inloggning',
   logout: 'Utloggning',
   login_locked: 'Spärr',
+  batch_started: 'Prisändring',
+  price_changed: 'Nytt pris',
+  price_change_failed: 'Fel',
+  code_created: 'Rabattkod',
+  code_failed: 'Fel',
+  batch_finished: 'Klar',
 };
 
 const timeFormat = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'medium' });
