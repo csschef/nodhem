@@ -1,0 +1,63 @@
+.login {
+  display: grid;
+  justify-items: center;
+  padding: var(--login-offset) var(--page-margin) var(--space-7);
+}
+
+.login__card {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--login-width);
+  box-shadow: var(--shadow-md);
+}
+
+.login__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.login__mark {
+  width: var(--logo-mark-size);
+  height: var(--logo-mark-size);
+}
+
+.login__title {
+  font-size: var(--font-size-xl);
+}
+
+.login__form {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.login__input {
+  padding-inline-end: var(--space-9);
+}
+
+.login__toggle {
+  position: absolute;
+  inset-block: var(--space-1);
+  inset-inline-end: var(--space-1);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.login__toggle:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.login__submit {
+  width: 100%;
+}
