@@ -1,0 +1,67 @@
+:root {
+  --font-family: 'DM Sans Variable', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(1.75rem, 1.5rem + 1vw, 2rem);
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --page-width: 72rem;
+  --page-margin: 1.25rem;
+  --login-width: 24rem;
+  --login-offset: clamp(var(--space-5), 15vh, var(--space-9));
+  --text-width: 40rem;
+  --control-height: 3rem;
+  --logo-mark-size: 1.75rem;
+  --step-number-size: 1.75rem;
+  --step-min-width: 14rem;
+  --log-time-width: 9rem;
+
+  --radius-md: 8px;
+  --radius-sm: calc(var(--radius-md) / 2);
+  --radius-lg: calc(var(--radius-md) * 2);
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  --color-background: #faf8f5;
+  --color-surface: #ffffff;
+  --color-text: #1e2a33;
+  --color-text-muted: #5a6670;
+  --color-border: #e3dfd8;
+  --color-accent: #1f5fa8;
+  --color-accent-hover: #174a84;
+  --color-on-accent: #ffffff;
+  --color-sale: #c2410c;
+  --color-success: #2e7d4f;
+  --color-error: #b42318;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface));
+  --color-success-soft: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+  --color-error-soft: color-mix(in srgb, var(--color-error) 8%, var(--color-surface));
+
+  --shadow-sm: 0 1px 2px rgb(30 42 51 / 0.06);
+  --shadow-md: 0 4px 12px rgb(30 42 51 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(30 42 51 / 0.12);
+
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+  --duration-fast: 150ms;
+
+  --layer-header: 10;
+}
