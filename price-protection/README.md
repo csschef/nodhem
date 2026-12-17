@@ -21,6 +21,7 @@ Every step is written to a log that the admin can read on its own page.
 - Codes are valid from 21 days after purchase, which gives a return time to arrive first.
 - If the same product is lowered twice, the customer only gets the difference against what has already been compensated.
 - Codes are order discounts that combine with each other and with other discounts, so a customer with several codes can use them on the same order. Shopify allows up to five discount codes per order.
+- A code is used once and covers the products but not shipping. If the order is smaller than the code, the rest is lost. A gift card would keep the remainder, but it is booked as money instead of a discount, so the email tells the customer instead.
 
 ## Stack
 

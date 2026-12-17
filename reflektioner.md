@@ -135,3 +135,7 @@ Varje kund får ett mejl per prisändring med alla sina koder, i stället för e
 Först tänkte jag att hela koden skulle stängas av vid en retur. Men om en kund köper fyra lampor och lämnar tillbaka en, skulle kunden förlora rabatten även för de tre som är kvar. Nu sänks koden i stället så att den bara gäller varorna kunden behåller, och först när allt är returnerat eller ordern avbruten stängs koden av. Shopify kan skicka samma webhook mer än en gång, så servern räknar inte returer. Den frågar Shopify hur många varor kunden har kvar och jämför, och då ändrar en dubblett ingenting. Varje webhook kontrolleras med Shopifys signatur, så ingen annan kan ändra en kod.
 
 Kunden får också ett kort mejl när koden sänks eller stängs av. Kunden har fått ett mejl med ett belopp, och om koden sedan är värd mindre i kassan utan förklaring ser det ut som att butiken lurat kunden. Det är precis den känslan prisskyddet ska ta bort. Mejlet skickas efter att Shopify fått sitt svar, eftersom Shopify bara väntar fem sekunder.
+
+### När koden är större än köpet
+
+En rabattkod i Shopify kan bara användas en gång och gäller varorna, inte frakten. Har kunden en kod på 165 kr och köper något för 99 kr går resten förlorad. Ett presentkort hade sparat det som blir över, men då bokförs det som pengar i stället för som en rabatt, och det var just därför jag valde rabattkod. Jag behöll rabattkoden och skriver i stället rakt ut i mejlet att resten går förlorad, så att kunden kan spara koden till ett större köp.

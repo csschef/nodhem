@@ -119,8 +119,9 @@ function textPage(heading: string, intro: string, blocks: string[], notes: strin
 
 const codeRules = [
   'Koden är personlig och gäller bara för dig.',
-  'Den kan användas en gång och går att kombinera med andra rabatter.',
   'Den börjar gälla när returrätten på din order har gått ut.',
+  'Den kan användas vid ett köp och går att kombinera med andra rabatter.',
+  'Koden gäller varorna men inte frakten. Handlar du för mindre än kodens värde går resten förlorad, så spara den gärna till ett större köp.',
   'Returnerar du något sänks koden, och returnerar du allt stängs den av.',
 ];
 
