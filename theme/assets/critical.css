@@ -268,3 +268,66 @@ a {
 .shopify-section > .full-width {
   grid-column: 1 / -1;
 }
+
+/** Running text from the admin, used by pages and policies */
+
+:is(.prose, .shopify-policy__body) {
+  max-width: var(--text-width);
+  color: var(--color-text-muted);
+}
+
+:is(.prose, .shopify-policy__body) :is(p, ul, ol) {
+  margin: 0;
+}
+
+:is(.prose, .shopify-policy__body) :is(p, ul, ol, h2, h3) + :is(p, ul, ol) {
+  margin-top: var(--space-3);
+}
+
+:is(.prose, .shopify-policy__body) :is(h2, h3) {
+  margin: var(--space-6) 0 0;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+}
+
+:is(.prose, .shopify-policy__body) > :first-child,
+:is(.prose, .shopify-policy__body) > :first-child > :first-child {
+  margin-top: 0;
+}
+
+:is(.prose, .shopify-policy__body) :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-inline-start: var(--space-5);
+}
+
+:is(.prose, .shopify-policy__body) strong {
+  color: var(--color-text);
+}
+
+/**
+ * Shopify renders policy pages itself, outside any section, so they get
+ * the same column and text styles here.
+ */
+#MainContent .shopify-policy__container {
+  width: min(calc(var(--page-width) - var(--page-margin) * 2), calc(100% - var(--page-margin) * 2));
+  max-width: none;
+  margin: 0 auto;
+  padding: var(--space-5) 0 0;
+}
+
+#MainContent .shopify-policy__title {
+  margin-bottom: var(--space-5);
+  text-align: start;
+}
+
+#MainContent .shopify-policy__title h1 {
+  margin: 0;
+}
+
+@media (max-width: 749px) {
+  #MainContent .shopify-policy__container {
+    padding-top: var(--space-4);
+  }
+}
