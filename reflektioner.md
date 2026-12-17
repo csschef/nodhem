@@ -119,3 +119,17 @@ Adminsidan har samma färger, typsnitt och avstånd som butiken, men som egna de
 ### Loggen
 
 Loggen har en egen adress, `/log`, bakom samma inloggning som resten av adminsidan. Redan nu loggas inloggningar, utloggningar och spärrar, och resten av prisskyddet skriver till samma logg när det byggs.
+
+### Batchflödet
+
+Prisändringen görs i fyra steg: välja produkter, välja ändring, förhandsgranska och bekräfta. Förhandsgranskningen visar vad ändringen kostar i rabattkoder innan något händer. När administratören bekräftar räknar servern om allt en gång till, så att en order eller ett pris som ändrats under tiden inte missas. Nya priser avrundas nedåt till hela kronor, så att en sänkning aldrig blir mindre än den procent som administratören valde. Batchen kan både höja och sänka, men bara sänkningar ger rabattkoder. Ett fast nytt pris räknas på samma sätt, så hamnar det under vad kunden betalade får kunden en kod även då.
+
+Det gamla priset kan visas som jämförpris, men det är ett val i batchen. Enligt prisinformationslagen ska jämförpriset vara det lägsta priset de senaste 30 dagarna, och det vet bara administratören. Koder under 1 kr skapas inte, och en kod gäller i ett år från att den börjar gälla, så att gamla koder inte ligger kvar i Shopify för alltid.
+
+### Mejlet
+
+Varje kund får ett mejl per prisändring med alla sina koder, i stället för ett mejl per kod. Mejlet skickas direkt när koderna är skapade. Går något fel ligger mejlet kvar som väntande och kan skickas igen med en knapp på loggsidan. Varje utskick har en nyckel som Resend känner igen, så samma mejl kan inte gå ut två gånger även om man trycker två gånger. Resends felmeddelanden innehåller mottagarens adress, så loggen sparar bara felkoden. Mejlen når bara min egen inkorg eftersom jag saknar domän, så README har en skärmdump av ett riktigt mejl.
+
+### Delreturer
+
+Först tänkte jag att hela koden skulle stängas av vid en retur. Men om en kund köper fyra lampor och lämnar tillbaka en, skulle kunden förlora rabatten även för de tre som är kvar. Nu sänks koden i stället så att den bara gäller varorna kunden behåller, och först när allt är returnerat eller ordern avbruten stängs koden av. Shopify kan skicka samma webhook mer än en gång, så servern räknar inte returer. Den frågar Shopify hur många varor kunden har kvar och jämför, och då ändrar en dubblett ingenting. Varje webhook kontrolleras med Shopifys signatur, så ingen annan kan ändra en kod.
