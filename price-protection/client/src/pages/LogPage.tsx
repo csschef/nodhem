@@ -16,6 +16,10 @@ const typeLabels: Record<string, string> = {
   code_failed: 'Fel',
   email_sent: 'Mejl',
   email_failed: 'Fel',
+  code_reduced: 'Retur',
+  code_disabled: 'Retur',
+  refund_checked: 'Retur',
+  refund_failed: 'Fel',
   batch_finished: 'Klar',
 };
 

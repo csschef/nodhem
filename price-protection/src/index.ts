@@ -8,10 +8,14 @@ import { countPendingEmails, sendPendingEmails } from './email.js';
 import { readLog } from './log.js';
 import { listProducts } from './products.js';
 import { createReview } from './reviews.js';
+import { handleRefund, verifyWebhook } from './webhooks.js';
 
 const app = express();
 
 app.set('trust proxy', 1);
+
+app.post('/api/webhooks/refunds', express.raw({ type: 'application/json' }), verifyWebhook, handleRefund);
+
 app.use(express.json());
 
 app.get('/api/health', async (_req, res) => {

@@ -10,13 +10,14 @@ When the store lowers prices, customers who bought the product in the last 14 da
 4. It finds orders from the last 14 days containing those products and calculates the difference per order line.
 5. Each order line gets its own discount code, locked to that customer, valid once and only from 21 days after the purchase.
 6. The customer is notified by email and can see the code on their account.
-7. If the product is returned, a Shopify webhook disables the code.
+7. If the product is returned, a Shopify webhook lowers or disables the code.
 
 Every step is written to a log that the admin can read on its own page.
 
 ## Rules
 
-- One code per order line, so a partial return only removes that product's code.
+- One code per order line, so a return only affects the code for that product.
+- If only some of the units on a line are returned, the code is lowered to match the units the customer keeps. If all are returned, or the order is cancelled, the code is disabled.
 - Codes are valid from 21 days after purchase, which gives a return time to arrive first.
 - If the same product is lowered twice, the customer only gets the difference against what has already been compensated.
 - Codes are order discounts that combine with each other and with other discounts, so a customer with several codes can use them on the same order. Shopify allows up to five discount codes per order.
@@ -122,6 +123,14 @@ The store has no domain of its own, so the emails are sent from Resend's test ad
 This is the email from a real test order, #1001, after a 10 % price drop on two products:
 
 <img src="docs/screenshots/email.png" alt="The email a customer gets with two price protection codes" width="420">
+
+## Returns
+
+Shopify sends a `refunds/create` webhook to `/api/webhooks/refunds` every time a refund is made. The server checks the HMAC signature with the app's client secret, then asks Shopify how many units of each protected order line the customer still has. The code is lowered or disabled to match, both in Shopify and in the database, and the change is logged.
+
+The server always compares against what Shopify says right now instead of counting refunds, so a webhook that arrives twice changes nothing the second time.
+
+The webhook is registered once with `npm run register-webhook`, which reads the Shopify keys from `.env`.
 
 ## Environment variables
 
