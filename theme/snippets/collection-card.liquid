@@ -1,0 +1,68 @@
+{% doc %}
+  Kategorikort med bild, namn och antal produkter.
+
+  @param {collection} collection - Kategorin som visas
+  @param {string} [sizes] - Bildens sizes, standard för rutnätet på startsidan
+{% enddoc %}
+
+{% liquid
+  assign image_sizes = sizes | default: '(min-width: 750px) 15vw, 40vw'
+%}
+
+<a class="collection-card" href="{{ collection.url }}">
+  <div class="collection-card__media">
+    {% if collection.featured_image %}
+      {{
+        collection.featured_image
+        | image_url: width: 400
+        | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: image_sizes, alt: ''
+      }}
+    {% else %}
+      {{ 'collection-1' | placeholder_svg_tag }}
+    {% endif %}
+  </div>
+  <span class="collection-card__title">{{ collection.title }}</span>
+  <span class="collection-card__count">{{ 'sections.product_count' | t: count: collection.products_count }}</span>
+</a>
+
+{% stylesheet %}
+  .collection-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+  }
+
+  .collection-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .collection-card__media {
+    aspect-ratio: 1;
+    margin-bottom: var(--space-2);
+  }
+
+  .collection-card__media img,
+  .collection-card__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .collection-card__title {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .collection-card__count {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+{% endstylesheet %}
