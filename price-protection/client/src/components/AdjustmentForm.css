@@ -58,44 +58,6 @@
   font-size: var(--font-size-md);
 }
 
-.price-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.price-table th,
-.price-table td {
-  padding: var(--space-3) var(--space-5);
-  text-align: end;
-  white-space: nowrap;
-}
-
-.price-table th:first-child {
-  text-align: start;
-  white-space: normal;
-  font-weight: var(--font-weight-medium);
-}
-
-.price-table thead th {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-}
-
-.price-table tbody tr {
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.price-table tr[data-unchanged] td {
-  color: var(--color-text-muted);
-}
-
-.price-table tr[data-invalid] {
-  background-color: var(--color-error-soft);
-  color: var(--color-error);
-}
-
 @media (max-width: 989px) {
   .adjustment {
     grid-template-columns: 1fr;
@@ -103,13 +65,8 @@
 }
 
 @media (max-width: 749px) {
-  .price-table th,
-  .price-table td {
-    padding-inline: var(--space-3);
-  }
-
-  .price-table th:last-child,
-  .price-table td:last-child {
+  .adjustment .price-table th:last-child,
+  .adjustment .price-table td:last-child {
     display: none;
   }
 }

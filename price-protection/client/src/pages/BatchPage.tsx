@@ -9,6 +9,7 @@ import {
 } from '../../../shared/pricing';
 import { api } from '../api';
 import { AdjustmentForm, type Draft } from '../components/AdjustmentForm';
+import { PreviewStep, type Preview } from '../components/PreviewStep';
 import { ProductPicker } from '../components/ProductPicker';
 import type { Product } from '../types';
 import './BatchPage.css';
@@ -18,6 +19,13 @@ const steps = ['Välj produkter', 'Välj ändring', 'Förhandsgranska', 'Bekräf
 const noChange: Adjustment = { type: 'amount', direction: 'decrease', value: 0, setCompareAt: false };
 
 type Products = { status: 'loading' | 'error' } | { status: 'done'; list: Product[] };
+type PreviewState = { status: 'loading' } | { status: 'error'; message: string } | { status: 'done'; preview: Preview };
+
+const previewErrors: Record<string, string> = {
+  products_changed: 'Produkterna har ändrats i Shopify sedan sidan laddades. Ladda om sidan och försök igen.',
+  price_too_low: 'Någon produkt skulle få ett pris under 1 kr.',
+  nothing_to_change: 'Inga priser ändras med det här valet.',
+};
 
 function plural(count: number, one: string, many: string) {
   return `${count} ${count === 1 ? one : many}`;
@@ -39,6 +47,7 @@ export function BatchPage() {
   const [products, setProducts] = useState<Products>({ status: 'loading' });
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [draft, setDraft] = useState<Draft>({ action: 'decrease', unit: 'percent', value: '', setCompareAt: false });
+  const [preview, setPreview] = useState<PreviewState>({ status: 'loading' });
 
   const load = useCallback(async () => {
     setProducts({ status: 'loading' });
@@ -70,6 +79,21 @@ export function BatchPage() {
   const changedCount = changes.filter(isChanged).length;
   const canPreview = ready && tooLow === 0 && changedCount > 0;
   const count = selected.size;
+
+  const loadPreview = async () => {
+    setStep(2);
+    setPreview({ status: 'loading' });
+    try {
+      const { ok, data } = await api<Preview & { error?: string }>('/api/admin/batches/preview', {
+        productIds: [...selected],
+        adjustment,
+      });
+      if (ok) setPreview({ status: 'done', preview: data });
+      else setPreview({ status: 'error', message: previewErrors[data.error ?? ''] ?? 'Förhandsgranskningen misslyckades.' });
+    } catch {
+      setPreview({ status: 'error', message: 'Servern svarar inte. Försök igen.' });
+    }
+  };
 
   return (
     <>
@@ -141,7 +165,7 @@ export function BatchPage() {
               <button type="button" className="button button--secondary" onClick={() => setStep(0)}>
                 Tillbaka
               </button>
-              <button type="button" className="button" disabled={!canPreview} onClick={() => setStep(2)}>
+              <button type="button" className="button" disabled={!canPreview} onClick={loadPreview}>
                 Nästa
               </button>
             </div>
@@ -150,9 +174,40 @@ export function BatchPage() {
       )}
 
       {step === 2 && (
+        <>
+          {preview.status === 'loading' && <p className="muted">Letar efter ordrar från de senaste 14 dagarna...</p>}
+          {preview.status === 'error' && <p className="batch__error">{preview.message}</p>}
+          {preview.status === 'done' && (
+            <PreviewStep preview={preview.preview} lowering={draft.action !== 'increase'} />
+          )}
+
+          <div className="action-bar">
+            <span aria-live="polite">
+              {preview.status === 'done'
+                ? `${plural(preview.preview.summary.priceChanges, 'pris', 'priser')} ändras, ${plural(preview.preview.summary.codes, 'kod', 'koder')} skapas`
+                : 'Förhandsgranskning'}
+            </span>
+            <div className="action-bar__buttons">
+              <button type="button" className="button button--secondary" onClick={() => setStep(1)}>
+                Tillbaka
+              </button>
+              <button
+                type="button"
+                className="button"
+                disabled={preview.status !== 'done'}
+                onClick={() => setStep(3)}
+              >
+                Nästa
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {step === 3 && (
         <div className="action-bar">
-          <span>{plural(changedCount, 'pris', 'priser')} ändras</span>
-          <button type="button" className="button button--secondary" onClick={() => setStep(1)}>
+          <span>Bekräfta</span>
+          <button type="button" className="button button--secondary" onClick={() => setStep(2)}>
             Tillbaka
           </button>
         </div>
