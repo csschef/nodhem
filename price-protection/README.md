@@ -101,3 +101,5 @@ The database stores no names or email addresses, only Shopify ids, amounts and d
 ## Database setup
 
 Create a Postgres database and run [db/schema.sql](db/schema.sql) against it. The connection string goes in `DATABASE_URL` in the `.env` file at the repository root.
+
+Use `sslmode=verify-full` in the connection string so the server checks the database certificate.
