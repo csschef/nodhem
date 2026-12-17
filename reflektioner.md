@@ -1,7 +1,5 @@
 # Reflektioner
 
-## 30 november
-
 ### Idén
 
 Min första idé var att föreslå en prenumeration när en kund handlat samma sak fyra eller fem gånger, med ett intervall räknat från kundens egen takt. Riktiga prenumerationer är dock tunga att bygga i Shopify, så jag jämförde med gruppköp, en rea-funktion för produkter som inte säljer och prisskydd. Gruppköpet hade för många delar och rea-idén var inte ny. Jag valde prisskydd: sänker admin priset får kunder som köpt produkten de senaste 14 dagarna mellanskillnaden som rabattkod. Där är batchen kärnan i funktionen och inte något jag lägger till i efterhand.
@@ -20,8 +18,6 @@ Butiken säljer smarta hem-prylar som sensorer, Zigbee och ESP-kort. Det är mit
 
 Jag valde Shopify främst för att det är den största plattformen, vilket gör kunskapen värdefull. Kursen bygger också på Shopify, och Admin API har allt prisskyddet behöver.
 
-## 8 december
-
 ### Betalningen
 
 Betalningen talar för Shopify. Kunden skickas vidare till Shopifys kassa, och då är det Shopify som ansvarar för att betalningen fungerar. WooCommerce ger mer kontroll eftersom betalningen sköts på den egna servern, men då ligger också ansvaret där.
@@ -39,8 +35,6 @@ Tillverkarna svarade inte på frågan om bilder, så jag gjorde egna påhittade 
 Sorteringen är en egen meny i stället för webbläsarens inbyggda väljare, som ser olika ut i olika webbläsare och knappt går att styla. På mobilen öppnas den som ett ark nerifrån, där den är lätt att nå med tummen. Varianter visas som knappar som laddar om sidan med rätt variant, så de fungerar utan JavaScript. Ingen produkt har varianter än, men temat ska klara det.
 
 På produktsidan står prisskyddet direkt under köpknappen, där kunden bestämmer sig. Lagerstatusen visar "Bara 3 kvar" när det är få kvar. Under produkten visas fler produkter från samma kategori. Jag valde det i stället för Shopifys automatiska rekommendationer, eftersom jag då vet vad som visas.
-
-## 10 december
 
 ### Startkommando
 
@@ -109,3 +103,19 @@ Först tänkte jag hämta kundens namn från Shopify och visa det som "Anna L.".
 ### Påhittade recensioner
 
 Produkterna är påhittade, och då blir recensionerna det också. Jag lade in några per produkt med ett script så att butiken inte ser tom ut, och under listan står det att de är påhittade. Produktsidan visar fem recensioner åt gången och har en knapp för att visa fler.
+
+### Inloggningen i praktiken
+
+Lösenordet hashas med scrypt, som är långsam med flit och kräver mycket minne, så att den som får tag i hashen inte kan gissa sig fram i hög takt. Hashen och nyckeln till cookien ligger i miljövariabler, och ett litet script tar fram dem utan att lösenordet syns i terminalen. Cookien innehåller bara när inloggningen går ut och en signatur, så servern behöver inte spara några sessioner. Spärren räknar felaktiga försök per IP-adress, men adressen sparas bara som en hash och raderas efter ett dygn.
+
+### Databasanslutningen
+
+Servern pratar med Neon genom vanliga `pg` och Neons poolade adress. Neons egen drivrutin är gjord för miljöer utan vanliga databasanslutningar, men Vercels funktioner klarar det, och då kunde jag testa allt mot en lokal Postgres innan något gick mot Neon. Vercel får stänga anslutningar som inte används innan funktionen somnar, så att de inte blir hängande.
+
+### Adminsidans utseende
+
+Adminsidan har samma färger, typsnitt och avstånd som butiken, men som egna design tokens i React-delen eftersom temats inställningar bara finns i Shopify. Typsnittet följer med adminsidan i stället för att hämtas från Google Fonts, så att webbläsaren inte skickar något till Google.
+
+### Loggen
+
+Loggen har en egen adress, `/log`, bakom samma inloggning som resten av adminsidan. Redan nu loggas inloggningar, utloggningar och spärrar, och resten av prisskyddet skriver till samma logg när det byggs.
