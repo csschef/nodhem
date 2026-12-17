@@ -119,6 +119,10 @@ When a batch creates codes, each customer gets one email per batch with all thei
 
 The store has no domain of its own, so the emails are sent from Resend's test address `onboarding@resend.dev`. Resend then only delivers to the address the Resend account was created with. Sending to real customers requires a verified domain with SPF and DKIM.
 
+This is the email from a real test order, #1001, after a 10 % price drop on two products:
+
+<img src="docs/screenshots/email.png" alt="The email a customer gets with two price protection codes" width="420">
+
 ## Environment variables
 
 | Name | Used for |
