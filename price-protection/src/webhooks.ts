@@ -1,7 +1,10 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { waitUntil } from '@vercel/functions';
 import type { NextFunction, Request, Response } from 'express';
 import { minimumCodeAmount } from './batch.js';
 import { pool } from './db.js';
+import { sendChangeEmails } from './email.js';
+import type { CodeChange } from './email-templates.js';
 import { writeLog } from './log.js';
 import { shopifyGraphql } from './shopify.js';
 
@@ -13,16 +16,19 @@ type ActiveProtection = {
   id: string;
   orderName: string;
   lineItemId: string;
+  customerId: string;
   quantity: number;
   amount: string;
   discountId: string | null;
+  code: string | null;
+  validFrom: Date;
+  emailSentAt: Date | null;
 };
 
+type OrderLine = { id: string; title: string; currentQuantity: number };
+
 type OrderLines = {
-  order: {
-    cancelledAt: string | null;
-    lineItems: { nodes: { id: string; title: string; currentQuantity: number }[] };
-  } | null;
+  order: { cancelledAt: string | null; lineItems: { nodes: OrderLine[] } } | null;
 };
 
 const money = new Intl.NumberFormat('sv-SE', { style: 'currency', currency: 'SEK', maximumFractionDigits: 2 });
@@ -90,6 +96,61 @@ async function reduceDiscount(id: string, amount: number) {
   if (result.userErrors.length) throw new Error(result.userErrors.map((error) => error.message).join(' '));
 }
 
+async function updateProtection(protection: ActiveProtection, line: OrderLine | undefined, cancelled: boolean) {
+  const kept = cancelled || !line ? 0 : Math.min(line.currentQuantity, protection.quantity);
+  if (kept >= protection.quantity) return null;
+
+  const amount = Number(protection.amount);
+  const reduced = Math.floor((amount * kept * 100) / protection.quantity) / 100;
+  const newAmount = reduced < minimumCodeAmount ? 0 : reduced;
+  const returned = protection.quantity - kept;
+  const product = line?.title ?? 'okänd produkt';
+  const label = `order ${protection.orderName}, ${product}`;
+  const links = { protectionId: Number(protection.id) };
+
+  try {
+    if (newAmount === 0) {
+      if (protection.discountId) await deactivateDiscount(protection.discountId);
+      await pool.query(`update protections set status = 'disabled', updated_at = now() where id = $1`, [protection.id]);
+      await writeLog(
+        'code_disabled',
+        `Rabattkoden för ${label} stängdes av eftersom ${cancelled ? 'ordern avbröts' : 'varan returnerades'}.`,
+        { ...links, data: { returned, oldAmount: amount } },
+      );
+    } else {
+      if (protection.discountId) await reduceDiscount(protection.discountId, newAmount);
+      await pool.query('update protections set quantity = $1, amount = $2, updated_at = now() where id = $3', [
+        kept,
+        newAmount,
+        protection.id,
+      ]);
+      await writeLog(
+        'code_reduced',
+        `Rabattkoden för ${label} sänktes från ${money.format(amount)} till ${money.format(newAmount)} eftersom ${returned} st returnerades.`,
+        { ...links, data: { returned, kept, oldAmount: amount, newAmount } },
+      );
+    }
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : String(err);
+    await writeLog('refund_failed', `Returen kunde inte hanteras för ${label}: ${reason}`, links);
+    throw err;
+  }
+
+  const change: CodeChange = {
+    protectionId: Number(protection.id),
+    customerId: protection.customerId,
+    orderName: protection.orderName,
+    product,
+    code: protection.code ?? '',
+    oldAmount: amount,
+    newAmount,
+    returned,
+    cancelled,
+    validFrom: protection.validFrom,
+  };
+  return change;
+}
+
 export async function handleRefund(req: Request, res: Response) {
   const payload = JSON.parse((req.body as Buffer).toString('utf8')) as { order_id?: number };
   if (!payload.order_id) {
@@ -99,7 +160,8 @@ export async function handleRefund(req: Request, res: Response) {
 
   const orderId = `gid://shopify/Order/${payload.order_id}`;
   const { rows: protections } = await pool.query<ActiveProtection>(
-    `select id, order_name as "orderName", line_item_id as "lineItemId", quantity, amount, discount_id as "discountId"
+    `select id, order_name as "orderName", line_item_id as "lineItemId", customer_id as "customerId", quantity, amount,
+            discount_id as "discountId", discount_code as code, valid_from as "validFrom", email_sent_at as "emailSentAt"
      from protections
      where order_id = $1 and status = 'active'
      order by id`,
@@ -112,47 +174,18 @@ export async function handleRefund(req: Request, res: Response) {
 
   const order = await fetchOrderLines(orderId);
   const lines = new Map(order?.lineItems.nodes.map((line) => [line.id, line]));
+  const notify: CodeChange[] = [];
   let changed = 0;
 
-  for (const protection of protections) {
-    const line = lines.get(protection.lineItemId);
-    const kept = order?.cancelledAt || !line ? 0 : Math.min(line.currentQuantity, protection.quantity);
-    if (kept >= protection.quantity) continue;
-
-    const amount = Number(protection.amount);
-    const newAmount = Math.floor((amount * kept * 100) / protection.quantity) / 100;
-    const returned = protection.quantity - kept;
-    const label = `order ${protection.orderName}, ${line?.title ?? 'okänd produkt'}`;
-    const cause = order?.cancelledAt ? 'ordern avbröts' : 'varan returnerades';
-    const links = { protectionId: Number(protection.id) };
-
-    try {
-      if (newAmount < minimumCodeAmount) {
-        if (protection.discountId) await deactivateDiscount(protection.discountId);
-        await pool.query(`update protections set status = 'disabled', updated_at = now() where id = $1`, [protection.id]);
-        await writeLog('code_disabled', `Rabattkoden för ${label} stängdes av eftersom ${cause}.`, {
-          ...links,
-          data: { returned, oldAmount: amount },
-        });
-      } else {
-        if (protection.discountId) await reduceDiscount(protection.discountId, newAmount);
-        await pool.query('update protections set quantity = $1, amount = $2, updated_at = now() where id = $3', [
-          kept,
-          newAmount,
-          protection.id,
-        ]);
-        await writeLog(
-          'code_reduced',
-          `Rabattkoden för ${label} sänktes från ${money.format(amount)} till ${money.format(newAmount)} eftersom ${returned} st returnerades.`,
-          { ...links, data: { returned, kept, oldAmount: amount, newAmount } },
-        );
-      }
+  try {
+    for (const protection of protections) {
+      const change = await updateProtection(protection, lines.get(protection.lineItemId), Boolean(order?.cancelledAt));
+      if (!change) continue;
       changed++;
-    } catch (err) {
-      const reason = err instanceof Error ? err.message : String(err);
-      await writeLog('refund_failed', `Returen kunde inte hanteras för ${label}: ${reason}`, links);
-      throw err;
+      if (protection.emailSentAt && protection.code) notify.push(change);
     }
+  } finally {
+    if (notify.length) waitUntil(sendChangeEmails(notify));
   }
 
   if (changed === 0) {

@@ -128,6 +128,8 @@ This is the email from a real test order, #1001, after a 10 % price drop on two 
 
 Shopify sends a `refunds/create` webhook to `/api/webhooks/refunds` every time a refund is made. The server checks the HMAC signature with the app's client secret, then asks Shopify how many units of each protected order line the customer still has. The code is lowered or disabled to match, both in Shopify and in the database, and the change is logged.
 
+If the customer has already received the first email, they get a short email about the change, so the code in the checkout never differs from what the customer was told. The server answers Shopify first and sends the email afterwards with Vercel's `waitUntil`, since Shopify only waits five seconds for an answer.
+
 The server always compares against what Shopify says right now instead of counting refunds, so a webhook that arrives twice changes nothing the second time.
 
 The webhook is registered once with `npm run register-webhook`, which reads the Shopify keys from `.env`.

@@ -133,3 +133,5 @@ Varje kund får ett mejl per prisändring med alla sina koder, i stället för e
 ### Delreturer
 
 Först tänkte jag att hela koden skulle stängas av vid en retur. Men om en kund köper fyra lampor och lämnar tillbaka en, skulle kunden förlora rabatten även för de tre som är kvar. Nu sänks koden i stället så att den bara gäller varorna kunden behåller, och först när allt är returnerat eller ordern avbruten stängs koden av. Shopify kan skicka samma webhook mer än en gång, så servern räknar inte returer. Den frågar Shopify hur många varor kunden har kvar och jämför, och då ändrar en dubblett ingenting. Varje webhook kontrolleras med Shopifys signatur, så ingen annan kan ändra en kod.
+
+Kunden får också ett kort mejl när koden sänks eller stängs av. Kunden har fått ett mejl med ett belopp, och om koden sedan är värd mindre i kassan utan förklaring ser det ut som att butiken lurat kunden. Det är precis den känslan prisskyddet ska ta bort. Mejlet skickas efter att Shopify fått sitt svar, eftersom Shopify bara väntar fem sekunder.
