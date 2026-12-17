@@ -139,3 +139,7 @@ Kunden får också ett kort mejl när koden sänks eller stängs av. Kunden har 
 ### När koden är större än köpet
 
 En rabattkod i Shopify kan bara användas en gång och gäller varorna, inte frakten. Har kunden en kod på 165 kr och köper något för 99 kr går resten förlorad. Ett presentkort hade sparat det som blir över, men då bokförs det som pengar i stället för som en rabatt, och det var just därför jag valde rabattkod. Jag behöll rabattkoden och skriver i stället rakt ut i mejlet att resten går förlorad, så att kunden kan spara koden till ett större köp.
+
+### Kassan och kontosidan
+
+Kassan och kundkontot är Shopifys egna sidor som temat inte når, så där fungerar varken Liquid eller min CSS. I stället ställde jag in samma logotyp, accentfärg och typsnitt i Shopifys redigerare för kassan och kundkonton, så att kunden inte märker när den lämnar butiken. Inställningarna sparas i Shopify och inte i repot, så i repot finns bara logotypen som PNG med genomskinlig bakgrund.
