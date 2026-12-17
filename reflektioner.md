@@ -143,3 +143,9 @@ En rabattkod i Shopify kan bara användas en gång och gäller varorna, inte fra
 ### Kassan och kontosidan
 
 Kassan och kundkontot är Shopifys egna sidor som temat inte når, så där fungerar varken Liquid eller min CSS. I stället ställde jag in samma logotyp, färger och typsnitt i Shopifys redigerare. Kassan känns nu som en del av butiken, men kontosidan ändrades knappt. Den har samma layout i alla butiker sedan Shopify bytte till nya kundkonton, och det kan jag inte påverka från ett tema vilket stör mig enormt. Inställningarna sparas i Shopify och inte i repot, så i repot finns bara logotypen som PNG med genomskinlig bakgrund.
+
+### Google Analytics via Tag Manager
+
+Temat laddar bara Tag Manager, och Google Analytics ligger som en tagg i containern. Då kan fler taggar läggas till eller ändras i Tag Manager utan att temat behöver ändras. Container-id:t är en temainställning, så butiksägaren kan byta id eller stänga av mätningen i temaredigeraren utan att röra koden.
+
+Mätningen startar med allt samtycke nekat och släpps på först när kunden har godkänt statistik i Shopifys cookie-banner, så kallad Consent Mode v2. Det är samma tanke som i resten av projektet: ingen data samlas in om kunden inte har sagt ja. Jag valde bort Tag Managers noscript-del, eftersom den skickar besök till Google utan att fråga. I temaredigeraren mäts ingenting, så mina egna klick där räknas inte. Kassan är Shopifys egen sida och kör inte temats kod, så köp mäts inte. Det hade krävt en egen pixel i Shopify.
