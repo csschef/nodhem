@@ -14,6 +14,7 @@ import { shopifyGraphql } from './shopify.js';
 export const protectionDays = 14;
 export const waitingDays = 21;
 export const minimumCodeAmount = 1;
+export const codeValidDays = 365;
 const day = 24 * 60 * 60 * 1000;
 
 export type BatchRequest = { productIds: string[]; adjustment: Adjustment };

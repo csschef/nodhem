@@ -3,7 +3,13 @@ import { Link } from '../router';
 import { SummaryTiles, type Summary } from './PreviewStep';
 import './ConfirmStep.css';
 
-export type BatchResult = { batchId: number; status: 'applied' | 'partial' | 'failed'; summary: Summary; failures: string[] };
+export type BatchResult = {
+  batchId: number;
+  status: 'applied' | 'partial' | 'failed';
+  summary: Summary;
+  failures: string[];
+  emails: { sent: number; failed: number };
+};
 
 const resultTitles: Record<BatchResult['status'], string> = {
   applied: 'Klart! Priserna är ändrade.',
@@ -35,13 +41,20 @@ export function ConfirmSummary({ summary }: { summary: Summary }) {
 }
 
 export function BatchResultView({ result, onRestart }: { result: BatchResult; onRestart: () => void }) {
+  const { sent, failed } = result.emails;
+  const failures = failed
+    ? [...result.failures, `${failed} mejl kunde inte skickas. Du kan skicka dem igen från loggen.`]
+    : result.failures;
+  const status = result.status === 'applied' && failed ? 'partial' : result.status;
+
   return (
     <div className="result">
-      <div className="result__status card" data-status={result.status}>
-        <h2>{resultTitles[result.status]}</h2>
-        {result.failures.length > 0 && (
+      <div className="result__status card" data-status={status}>
+        <h2>{resultTitles[status]}</h2>
+        {sent > 0 && <p>{sent === 1 ? 'En kund har' : `${sent} kunder har`} fått mejl med sin rabattkod.</p>}
+        {failures.length > 0 && (
           <ul className="result__failures">
-            {result.failures.map((failure) => (
+            {failures.map((failure) => (
               <li key={failure}>{failure}</li>
             ))}
           </ul>

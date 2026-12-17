@@ -17,6 +17,23 @@
   color: var(--color-error);
 }
 
+.log__pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-accent-soft);
+}
+
+.log__send-error {
+  margin-bottom: var(--space-5);
+}
+
 .log {
   padding: 0;
   list-style: none;
@@ -56,6 +73,7 @@
 }
 
 .log__type[data-type='code_created'],
+.log__type[data-type='email_sent'],
 .log__type[data-type='batch_finished'] {
   background-color: var(--color-success-soft);
   color: var(--color-success);

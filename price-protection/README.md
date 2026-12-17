@@ -113,6 +113,12 @@ The admin page has a single password. Run `npm run hash-password`, type the pass
 
 A login lasts 8 hours. After five wrong passwords from the same address, login is blocked for 15 minutes. Attempts are stored with a hash of the IP address and deleted after a day.
 
+## Email
+
+When a batch creates codes, each customer gets one email per batch with all their codes, sent through Resend. An email that fails stays pending, and the log page shows a button that sends the pending emails again. Every send has an idempotency key built from the protection ids, so pressing the button twice never sends the same email twice.
+
+The store has no domain of its own, so the emails are sent from Resend's test address `onboarding@resend.dev`. Resend then only delivers to the address the Resend account was created with. Sending to real customers requires a verified domain with SPF and DKIM.
+
 ## Environment variables
 
 | Name | Used for |
@@ -122,3 +128,4 @@ A login lasts 8 hours. After five wrong passwords from the same address, login i
 | `SHOPIFY_CLIENT_SECRET` | Shopify app, client credentials and app proxy signature |
 | `ADMIN_PASSWORD_HASH` | Admin login |
 | `SESSION_SECRET` | Admin login cookie |
+| `RESEND_API_KEY` | Sending emails to customers |

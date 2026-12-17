@@ -4,6 +4,7 @@ import { applyBatch } from './apply.js';
 import { login, logout, requireAdmin, session } from './auth.js';
 import { previewBatch } from './batch.js';
 import { databaseIsUp } from './db.js';
+import { countPendingEmails, sendPendingEmails } from './email.js';
 import { readLog } from './log.js';
 import { listProducts } from './products.js';
 import { createReview } from './reviews.js';
@@ -26,7 +27,11 @@ app.use('/api/admin', requireAdmin);
 
 app.get('/api/admin/log', async (req, res) => {
   const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 500);
-  res.json({ entries: await readLog(limit) });
+  res.json({ entries: await readLog(limit), pendingEmails: await countPendingEmails() });
+});
+
+app.post('/api/admin/emails/send-pending', async (_req, res) => {
+  res.json(await sendPendingEmails());
 });
 
 app.get('/api/admin/products', listProducts);

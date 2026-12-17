@@ -1,12 +1,12 @@
 import { randomInt } from 'node:crypto';
 import type { Request, Response } from 'express';
 import type { Adjustment, PlannedChange } from '../shared/pricing.js';
-import { parseBatchRequest, planBatch, summarize, type PlannedProtection } from './batch.js';
+import { codeValidDays, parseBatchRequest, planBatch, summarize, type PlannedProtection } from './batch.js';
 import { pool } from './db.js';
+import { sendPendingEmails, type EmailResult } from './email.js';
 import { writeLog } from './log.js';
 import { shopifyGraphql } from './shopify.js';
 
-const codeValidDays = 365;
 const codeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const day = 24 * 60 * 60 * 1000;
 
@@ -19,6 +19,10 @@ function describe({ type, direction, value }: Adjustment) {
   if (type === 'fixed') return `nytt pris ${money.format(value)}`;
   const amount = type === 'percent' ? `${value} %` : money.format(value);
   return `${direction === 'decrease' ? 'sänkning' : 'höjning'} med ${amount}`;
+}
+
+function count(n: number, one: string, many: string) {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
 function createCode() {
@@ -110,7 +114,8 @@ export async function applyBatch(req: Request, res: Response) {
     [adjustment.type, adjustment.value, adjustment.direction, adjustment.setCompareAt, request.productIds.length],
   );
   const batchId = Number(rows[0].id);
-  await writeLog('batch_started', `Prisändring startad: ${describe(adjustment)} på ${request.productIds.length} produkter.`, {
+  const products = count(request.productIds.length, 'produkt', 'produkter');
+  await writeLog('batch_started', `Prisändring startad: ${describe(adjustment)} på ${products}.`, {
     batchId,
     data: { adjustment, productIds: request.productIds },
   });
@@ -202,10 +207,20 @@ export async function applyBatch(req: Request, res: Response) {
   await pool.query('update batches set status = $1, finished_at = now() where id = $2', [status, batchId]);
   await writeLog(
     'batch_finished',
-    `Prisändring klar: ${summary.priceChanges} priser ändrade och ${summary.codes} rabattkoder för ${money.format(summary.cost)}.` +
+    `Prisändring klar: ${count(summary.priceChanges, 'pris ändrat', 'priser ändrade')} och ${count(summary.codes, 'rabattkod', 'rabattkoder')} för ${money.format(summary.cost)}.` +
       (failures.length ? ` ${failures.length} fel, se raderna ovanför.` : ''),
     { batchId, data: { status, summary } },
   );
 
-  res.json({ batchId, status, summary, failures });
+  let emails: EmailResult = { sent: 0, failed: 0 };
+  if (created.length) {
+    try {
+      emails = await sendPendingEmails(batchId);
+    } catch (err) {
+      emails = { sent: 0, failed: summary.customers };
+      await writeLog('email_failed', `Mejlen kunde inte skickas: ${errorMessage(err)}`, { batchId });
+    }
+  }
+
+  res.json({ batchId, status, summary, failures, emails });
 }
